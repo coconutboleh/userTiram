@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart | Tiram Travel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#d4af37;
+  --bg:#f5f7fb;
+}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:var(--bg);
+}
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.back{
+  color:#fff;
+  text-decoration:none;
+  font-size:20px;
+}
+.container{
+  max-width:900px;
+  margin:0 auto;
+  padding:20px;
+}
+.empty-cart{
+  text-align:center;
+  padding:60px 20px;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.empty-cart i{
+  font-size:64px;
+  color:#ddd;
+  margin-bottom:20px;
+}
+.empty-cart h2{
+  color:var(--primary);
+  margin-bottom:12px;
+}
+.cart-items{
+  background:#fff;
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.cart-item{
+  display:flex;
+  gap:16px;
+  padding:16px;
+  border:2px solid #f0f0f0;
+  border-radius:12px;
+  margin-bottom:16px;
+  position:relative;
+}
+.cart-item:last-child{
+  margin-bottom:0;
+}
+.item-image{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:8px;
+  flex-shrink:0;
+}
+.item-details{
+  flex:1;
+}
+.item-type{
+  display:inline-block;
+  background:var(--secondary);
+  color:var(--primary);
+  padding:4px 12px;
+  border-radius:12px;
+  font-size:11px;
+  font-weight:600;
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+.item-name{
+  font-size:18px;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.item-info{
+  color:#666;
+  font-size:14px;
+  margin-bottom:4px;
+}
+.item-price{
+  font-size:24px;
+  font-weight:700;
+  color:var(--secondary);
+  margin-top:8px;
+}
+.btn-remove{
+  position:absolute;
+  top:16px;
+  right:16px;
+  background:#dc3545;
+  color:#fff;
+  border:none;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-remove:hover{
+  background:#c82333;
+  transform:scale(1.1);
+}
+.cart-summary{
+  background:#fff;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid #f0f0f0;
+}
+.summary-row:last-child{
+  border-bottom:none;
+  font-size:20px;
+  font-weight:700;
+  color:var(--primary);
+  padding-top:16px;
+}
+.btn-checkout{
+  width:100%;
+  padding:16px;
+  background:var(--secondary);
+  color:var(--primary);
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:16px;
+  transition:all 0.3s;
+}
+.btn-checkout:hover{
+  background:#c9a24d;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(201,162,77,0.3);
+}
+.btn-continue{
+  width:100%;
+  padding:12px;
+  background:transparent;
+  color:var(--primary);
+  border:2px solid var(--primary);
+  border-radius:12px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  text-align:center;
+  transition:all 0.3s;
+  margin-top:10px;
+}
+.btn-continue:hover{
+  background:var(--primary);
+  color:#fff;
+}
+.notice{
+  background:#fff3cd;
+  border-left:4px solid #ffc107;
+  padding:16px;
+  border-radius:8px;
+  margin-bottom:20px;
+  color:#856404;
+}
+.notice i{
+  margin-right:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="home.html" class="back"><i class="fa fa-arrow-left"></i></a>
+  <h2 style="margin:0;">Package Cart</h2>
+</div>
+
+<div class="container">
+  <div class="notice">
+    <i class="fas fa-info-circle"></i>
+    <strong>Cart Limit:</strong> You can add 1 package (Umrah or Travel) and 1 transport service
+  </div>
+
+  <div id="emptyCart" class="empty-cart" style="display:none;">
+    <i class="fas fa-shopping-cart"></i>
+    <h2>Your Cart is Empty</h2>
+    <p>Start adding packages and transport services to your cart</p>
+    <br>
+    <a href="home.html" class="btn-continue">Home</a>
+  </div>
+
+  <div id="cartContent" style="display:none;">
+    <div class="cart-items" id="cartItems"></div>
+    
+    <div class="cart-summary">
+      <h3 style="margin-top:0;">Order Summary</h3>
+      <div class="summary-row">
+        <span>Items in Cart:</span>
+        <span id="itemCount">0</span>
+      </div>
+      <div class="summary-row">
+        <span>Total Amount:</span>
+        <span id="totalAmount">RM 0</span>
+      </div>
+      <button class="btn-checkout" onclick="proceedToCheckout()">
+        <i class="fas fa-check-circle"></i> Proceed to Booking
+      </button>
+      <a href="home.html" class="btn-continue">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/cart.js"></script>
+<script>
+function displayCart() {
+  const cartItems = document.getElementById('cartItems');
+  const emptyCart = document.getElementById('emptyCart');
+  const cartContent = document.getElementById('cartContent');
+  const itemCount = document.getElementById('itemCount');
+  const totalAmount = document.getElementById('totalAmount');
+
+  const count = cart.getItemCount();
+  
+  if (count === 0) {
+    emptyCart.style.display = 'block';
+    cartContent.style.display = 'none';
+    return;
+  }
+
+  emptyCart.style.display = 'none';
+  cartContent.style.display = 'block';
+
+  let html = '';
+
+  // Display package
+  if (cart.cart.package) {
+    const pkg = cart.cart.package;
+    let priceNum = 0;
+    if (pkg.price) {
+      const priceStr = String(pkg.price).replace(/[^\d.]/g, '');
+      priceNum = parseFloat(priceStr) || 0;
+    }
+    
+    html += `
+      <div class="cart-item">
+        <img src="${pkg.image || 'assets/packageumrah1.png'}" alt="${pkg.name}" class="item-image" onerror="this.src='assets/packageumrah1.png'">
+        <div class="item-details">
+          <span class="item-type">${pkg.type === 'umrah' ? 'Umrah Package' : 'Travel Package'}</span>
+          <div class="item-name">${pkg.name}</div>
+          ${pkg.duration ? `<div class="item-info"><i class="far fa-calendar"></i> ${pkg.duration}</div>` : ''}
+          <div class="item-price">RM ${priceNum.toLocaleString('en-MY', {minimumFractionDigits: 0, maximumFractionDigits: 0})}</div>
+        </div>
+        <button class="btn-remove" onclick="removePackage()" title="Remove Package">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    `;
+  }
+
+  // Display transport
+  if (cart.cart.transport) {
+    const trans = cart.cart.transport;
+    let priceNum = 0;
+    if (trans.price) {
+      const priceStr = String(trans.price).replace(/[^\d.]/g, '');
+      priceNum = parseFloat(priceStr) || 0;
+    }
+    
+    html += `
+      <div class="cart-item">
+        <img src="${trans.image || 'assets/transport-default.jpg'}" alt="${trans.name}" class="item-image" onerror="this.src='assets/transport-default.jpg'">
+        <div class="item-details">
+          <span class="item-type">Transport Service</span>
+          <div class="item-name">${trans.name}</div>
+          ${trans.location ? `<div class="item-info"><i class="fas fa-map-marker-alt"></i> ${trans.location}</div>` : ''}
+          ${trans.pickupLocation ? `<div class="item-info"><i class="fas fa-map-pin"></i> Pickup: ${trans.pickupLocation}</div>` : ''}
+          <div class="item-price">RM ${priceNum.toLocaleString('en-MY', {minimumFractionDigits: 0, maximumFractionDigits: 0})}</div>
+        </div>
+        <button class="btn-remove" onclick="removeTransport()" title="Remove Transport">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    `;
+  }
+
+  cartItems.innerHTML = html;
+  itemCount.textContent = count;
+  
+  let total = 0;
+  if (cart.cart.package) {
+    const priceStr = String(cart.cart.package.price).replace(/[^\d.]/g, '');
+    total += parseFloat(priceStr) || 0;
+  }
+  if (cart.cart.transport) {
+    const priceStr = String(cart.cart.transport.price).replace(/[^\d.]/g, '');
+    total += parseFloat(priceStr) || 0;
+  }
+  
+  totalAmount.textContent = `RM ${total.toLocaleString('en-MY', {minimumFractionDigits: 0, maximumFractionDigits: 0})}`;
+}
+
+function removePackage() {
+  if (confirm('Remove this package from cart?')) {
+    cart.removePackage();
+    displayCart();
+  }
+}
+
+function removeTransport() {
+  if (confirm('Remove this transport service from cart?')) {
+    cart.removeTransport();
+    displayCart();
+  }
+}
+
+function proceedToCheckout() {
+  if (!cart.cart.package && !cart.cart.transport) {
+    alert('Your cart is empty!');
+    return;
+  }
+  
+  if (cart.cart.package) {
+    window.location.href = `package-detail.html?id=${cart.cart.package.id}`;
+    return;
+  }
+  
+  if (cart.cart.transport) {
+    window.location.href = `transport-booking.html?id=${cart.cart.transport.id}`;
+    return;
+  }
+}
+
+displayCart();
+</script>
+
+</body>
+</html>

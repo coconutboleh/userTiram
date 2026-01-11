@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Booking | Tiram Travel</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --primary: #0b1d3a;
+  --secondary: #c9a24d;
+  --accent: #e63946;
+  --bg: #f4f6f9;
+  --light-bg: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a365d 100%);
+  color: white;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.cart-icon{
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  padding:6px;
+  border-radius:50%;
+  transition:all 0.3s;
+  text-decoration:none;
+  position:relative;
+}
+.cart-icon:hover{
+  background:rgba(255,255,255,0.1);
+}
+.cart-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  background:#dc3545;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  min-width:16px;
+  height:16px;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:0 3px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(-2px);
+}
+
+.header-content {
+  flex: 1;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.header-subtitle {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+/* LOADING STATE */
+.loading-container {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--border);
+  border-top-color: var(--secondary);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* MAIN CONTENT */
+.container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* DESTINATION CARD */
+.destination-card {
+  background: var(--light-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.destination-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.destination-info {
+  padding: 24px;
+}
+
+.destination-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.destination-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.destination-rating {
+  background: var(--warning);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.destination-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+}
+
+.detail-item i {
+  color: var(--secondary);
+  width: 20px;
+  text-align: center;
+}
+
+/* FORM CARD */
+.form-card {
+  background: var(--light-bg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+.section-title i {
+  color: var(--secondary);
+}
+
+/* PICKUP SECTION */
+.pickup-section {
+  margin-bottom: 28px;
+}
+
+/* PASSENGER SECTION */
+.passenger-section {
+  margin-bottom: 28px;
+}
+
+.passenger-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.passenger-type-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.passenger-type-card:hover {
+  border-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.passenger-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.passenger-label {
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.passenger-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 16px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--border);
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: var(--text);
+}
+
+.qty-btn:hover {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: white;
+}
+
+.qty-btn:active {
+  transform: scale(0.95);
+}
+
+.qty-input {
+  width: 60px;
+  height: 40px;
+  text-align: center;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg);
+}
+
+.passenger-summary {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--secondary);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.125rem;
+}
+
+.summary-row strong {
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.form-label .required {
+  color: var(--accent);
+}
+
+.form-select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-family: inherit;
+  background: white;
+  color: var(--text);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.2);
+}
+
+.form-select option {
+  padding: 12px;
+}
+
+/* VEHICLE SELECTION */
+.vehicle-selection {
+  margin-bottom: 28px;
+}
+
+.vehicle-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.vehicle-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vehicle-card:hover {
+  border-color: var(--secondary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.vehicle-card.active {
+  border-color: var(--secondary);
+  background: linear-gradient(135deg, #fff9e6 0%, #fff0cc 100%);
+  box-shadow: 0 0 0 2px var(--secondary);
+}
+
+.vehicle-card.active::before {
+  content: '✓';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: var(--secondary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.vehicle-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.vehicle-name {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+.vehicle-details {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.vehicle-features {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* PRICE DISPLAY */
+.price-display {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a365d 100%);
+  color: white;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.price-label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.price-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.price-breakdown {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn {
+  flex: 1;
+  padding: 18px 24px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--secondary) 0%, #b89440 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(201, 162, 77, 0.3);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ERROR MESSAGE */
+.error-message {
+  background: #fee;
+  color: var(--accent);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  display: none;
+}
+
+.error-message.show {
+  display: flex;
+}
+
+/* CONFIRMATION MODAL */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 8px;
+}
+
+.modal-body {
+  margin-bottom: 24px;
+}
+
+.confirmation-details {
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-outline {
+  background: white;
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--text-light);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .destination-title {
+    font-size: 1.5rem;
+  }
+  
+  .vehicle-options {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .modal {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .price-amount {
+    font-size: 2rem;
+  }
+  
+  .vehicle-options {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <a href="transport.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <div class="header-content">
+      <h1>Transport Reservation</h1>
+      <div class="header-subtitle">Book your comfortable journey</div>
+    </div>
+  </div>
+  <a href="cart.html" class="cart-icon" id="cartIcon">
+    <i class="fa fa-shopping-cart"></i>
+    <div class="cart-badge" id="cartBadge"></div>
+  </a>
+</div>
+
+<!-- LOADING STATE -->
+<div class="loading-container" id="loadingState">
+  <div class="loading-spinner"></div>
+  <p>Loading transport details...</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="mainContent" style="display: none;">
+  
+  <!-- DESTINATION CARD -->
+  <div class="destination-card">
+    <img src="" alt="Destination" class="destination-image" id="destinationImage">
+    <div class="destination-info">
+      <div class="destination-header">
+        <div>
+          <h2 class="destination-title" id="destinationTitle">Loading...</h2>
+          <div class="detail-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="destinationLocation"></span>
+          </div>
+        </div>
+        <div class="destination-rating">
+          <i class="fas fa-star"></i>
+          <span>4.8</span>
+        </div>
+      </div>
+      
+      <div class="destination-details">
+        <div class="detail-item">
+          <i class="fas fa-clock"></i>
+          <span id="tripDuration">Estimated Duration: 2-3 hours</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-users"></i>
+          <span id="capacity">Capacity: Up to 44 passengers</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>Safety Certified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" id="errorMessage">
+    <i class="fas fa-exclamation-circle"></i>
+    <span id="errorText">Please select all required options</span>
+  </div>
+
+  <!-- BOOKING FORM -->
+  <div class="form-card">
+    <!-- PASSENGER COUNT SECTION (for per-person pricing) -->
+    <div class="passenger-section" id="passengerSection" style="display: none;">
+      <h3 class="section-title">
+        <i class="fas fa-users"></i>
+        Number of Passengers
+      </h3>
+      
+      <div class="passenger-types">
+        <div class="passenger-type-card">
+          <div class="passenger-icon">👨</div>
+          <div class="passenger-label">Dewasa (Adult)</div>
+          <div class="passenger-price" id="dewasaPrice">RM 0</div>
+          <div class="quantity-control">
+            <button type="button" class="qty-btn" onclick="changePassengerCount('dewasa', -1)">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" class="qty-input" id="dewasaCount" value="0" min="0" readonly>
+            <button type="button" class="qty-btn" onclick="changePassengerCount('dewasa', 1)">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="passenger-type-card">
+          <div class="passenger-icon">👦</div>
+          <div class="passenger-label">Kanak-kanak (Child)</div>
+          <div class="passenger-price" id="kanakPrice">RM 0</div>
+          <div class="quantity-control">
+            <button type="button" class="qty-btn" onclick="changePassengerCount('kanak', -1)">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" class="qty-input" id="kanakCount" value="0" min="0" readonly>
+            <button type="button" class="qty-btn" onclick="changePassengerCount('kanak', 1)">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="passenger-type-card">
+          <div class="passenger-icon">👶</div>
+          <div class="passenger-label">Bayi (Infant)</div>
+          <div class="passenger-price" id="bayiPrice">RM 0</div>
+          <div class="quantity-control">
+            <button type="button" class="qty-btn" onclick="changePassengerCount('bayi', -1)">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" class="qty-input" id="bayiCount" value="0" min="0" readonly>
+            <button type="button" class="qty-btn" onclick="changePassengerCount('bayi', 1)">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="passenger-summary">
+        <div class="summary-row">
+          <span>Total Passengers:</span>
+          <strong id="totalPassengers">0</strong>
+        </div>
+      </div>
+    </div>
+    
+    <!-- PICKUP SECTION -->
+    <div class="pickup-section" id="pickupSection">
+      <h3 class="section-title">
+        <i class="fas fa-map-pin"></i>
+        Pickup Location
+      </h3>
+      
+      <div class="form-group">
+        <label class="form-label">
+          Select Pickup District <span class="required">*</span>
+        </label>
+        <select class="form-select" id="pickupSelect">
+          <option value="">Choose a pickup location</option>
+        </select>
+        <div class="detail-item" style="margin-top: 8px;">
+          <i class="fas fa-info-circle"></i>
+          <small>All pickup points are in Johor state</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- VEHICLE SELECTION -->
+    <div class="vehicle-selection">
+      <h3 class="section-title">
+        <i class="fas fa-car"></i>
+        Choose Your Vehicle
+      </h3>
+      
+      <div class="vehicle-options" id="vehicleOptions">
+        <!-- Vehicles will be loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- PRICE DISPLAY -->
+    <div class="price-display">
+      <div class="price-label">Total Price</div>
+      <div class="price-amount" id="priceAmount">RM 0</div>
+      <div class="price-breakdown" id="priceBreakdown" style="display: none;">
+        <div class="breakdown-item">
+          <span>Base Fare</span>
+          <span id="baseFare">RM 0</span>
+        </div>
+        <div class="breakdown-item">
+          <span>Vehicle Premium</span>
+          <span id="vehiclePremium">RM 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+      <button class="btn btn-secondary" onclick="showSummary()">
+        <i class="fas fa-receipt"></i>
+        View Summary
+      </button>
+      <button class="btn btn-primary" onclick="proceedToBooking()" id="bookButton" disabled>
+        <i class="fas fa-calendar-check"></i>
+        Reserve Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirmationModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Booking Summary</h3>
+      <button class="modal-close" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="confirmation-details">
+        <div class="detail-row">
+          <span>Destination:</span>
+          <strong id="summaryDestination"></strong>
+        </div>
+        <div class="detail-row">
+          <span>Pickup Location:</span>
+          <strong id="summaryPickup"></strong>
+        </div>
+        <div class="detail-row">
+          <span>Vehicle:</span>
+          <strong id="summaryVehicle"></strong>
+        </div>
+        <div class="detail-row">
+          <span>Passengers:</span>
+          <strong id="summaryPassengers"></strong>
+        </div>
+        <div class="detail-row" style="font-size: 1.25rem; color: var(--secondary);">
+          <span>Total Price:</span>
+          <strong id="summaryPrice"></strong>
+        </div>
+      </div>
+      
+      <p style="color: var(--text-light); margin-bottom: 20px;">
+        <i class="fas fa-info-circle"></i>
+        You'll be redirected to the booking form to complete your reservation.
+      </p>
+    </div>
+    
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">
+        <i class="fas fa-edit"></i>
+        Edit Details
+      </button>
+      <button class="btn btn-primary" onclick="confirmBooking()">
+        <i class="fas fa-check"></i>
+        Confirm & Proceed
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE INTEGRATION -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { 
+  getFirestore, 
+  doc, 
+  getDoc,
+  collection,
+  addDoc,
+  serverTimestamp 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// DOM Elements
+const loadingState = document.getElementById('loadingState');
+const mainContent = document.getElementById('mainContent');
+const errorMessage = document.getElementById('errorMessage');
+const errorText = document.getElementById('errorText');
+const destinationTitle = document.getElementById('destinationTitle');
+const destinationImage = document.getElementById('destinationImage');
+const destinationLocation = document.getElementById('destinationLocation');
+const pickupSelect = document.getElementById('pickupSelect');
+const vehicleOptions = document.getElementById('vehicleOptions');
+const priceAmount = document.getElementById('priceAmount');
+const priceBreakdown = document.getElementById('priceBreakdown');
+const baseFare = document.getElementById('baseFare');
+const vehiclePremium = document.getElementById('vehiclePremium');
+const bookButton = document.getElementById('bookButton');
+
+// Confirmation Modal Elements
+const confirmationModal = document.getElementById('confirmationModal');
+const summaryDestination = document.getElementById('summaryDestination');
+const summaryPickup = document.getElementById('summaryPickup');
+const summaryVehicle = document.getElementById('summaryVehicle');
+const summaryPrice = document.getElementById('summaryPrice');
+const summaryPassengers = document.getElementById('summaryPassengers');
+
+// State variables
+let transportData = null;
+let selectedVehicle = null;
+let selectedPickup = null;
+let basePrice = 0;
+let vehiclePremiumPrice = 0;
+let totalPrice = 0;
+
+// Passenger count variables
+let passengerCounts = {
+  dewasa: 0,
+  kanak: 0,
+  bayi: 0
+};
+
+let passengerPrices = {
+  dewasa: 0,
+  kanak: 0,
+  bayi: 0
+};
+
+// Vehicle configuration
+const vehicles = [
+  {
+    id: 'van',
+    name: 'Van',
+    icon: '🚐',
+    seats: 16,
+    features: ['AC', 'Comfort Seats', 'Luggage Space'],
+    premium: 0
+  },
+  {
+    id: 'bus',
+    name: 'Bus',
+    icon: '🚌',
+    seats: 44,
+    features: ['AC', 'TV', 'Toilet', 'Reclining Seats'],
+    premium: 0
+  },
+  {
+    id: 'mpv',
+    name: 'MPV Staria',
+    icon: '🚙',
+    seats: 10,
+    features: ['Premium AC', 'Leather Seats', 'Entertainment'],
+    premium: 10
+  }
+];
+
+// Get ID from URL
+const urlParams = new URLSearchParams(window.location.search);
+const transportId = urlParams.get('id');
+
+console.log('Transport ID from URL:', transportId);
+
+// Load transport data
+async function loadTransportData() {
+  console.log('loadTransportData called');
+  
+  try {
+    if (!transportId) {
+      // No ID provided, hide loading and redirect to home
+      console.log('No transport ID provided');
+      loadingState.style.display = 'none';
+      alert('Please select a transport service from the packages or transport services page.');
+      setTimeout(() => {
+        window.location.href = 'transports.html';
+      }, 100);
+      return;
+    }
+
+    console.log('Fetching transport from Firestore:', transportId);
+    const docRef = doc(db, "transport_services", transportId);
+    const docSnap = await getDoc(docRef);
+
+    console.log('Document exists:', docSnap.exists());
+    
+    if (!docSnap.exists()) {
+      throw new Error('Transport service not found');
+    }
+
+    transportData = docSnap.data();
+    console.log('Transport data loaded:', transportData);
+    
+    // Update UI with transport data
+    updateTransportUI();
+    
+    // Load pickup locations
+    loadPickupLocations();
+    
+    // Load vehicle options
+    loadVehicleOptions();
+    
+    // Show main content
+    console.log('Showing main content');
+    loadingState.style.display = 'none';
+    mainContent.style.display = 'block';
+    
+  } catch (error) {
+    console.error('Error loading transport data:', error);
+    loadingState.style.display = 'none';
+    
+    // More detailed error message
+    let errorMsg = 'Failed to load transport details.\n\n';
+    
+    if (error.code === 'permission-denied') {
+      errorMsg += 'Database permission error. Please ensure Firestore rules are configured.\n\n';
+    } else if (error.message.includes('not found')) {
+      errorMsg += 'Transport service not found in database.\n\n';
+    } else {
+      errorMsg += 'Error: ' + error.message + '\n\n';
+    }
+    
+    errorMsg += 'Redirecting to transport services page...';
+    
+    alert(errorMsg);
+    setTimeout(() => {
+      window.location.href = 'transports.html';
+    }, 2000);
+  }
+}
+
+function updateTransportUI() {
+  destinationTitle.textContent = transportData.destination || 'Kereta Api Laju';
+  destinationImage.src = transportData.imageUrl || 'assets/transport-default.jpg';
+  destinationImage.onerror = () => {
+    destinationImage.src = 'assets/transport-default.jpg';
+  };
+  
+  destinationLocation.textContent = transportData.location || 'Johor, Malaysia';
+  
+  // Update additional details if available
+  if (transportData.duration) {
+    document.getElementById('tripDuration').textContent = `Duration: ${transportData.duration}`;
+  }
+  
+  if (transportData.capacity) {
+    document.getElementById('capacity').textContent = `Capacity: ${transportData.capacity}`;
+  }
+}
+
+function loadPickupLocations() {
+  const pickupSection = document.getElementById('pickupSection');
+  const passengerSection = document.getElementById('passengerSection');
+  
+  // Check if transport uses pickup locations or per-person pricing
+  if (!transportData?.pickupDistricts && transportData?.price) {
+    // Per-person pricing model (like Kereta Api Laju)
+    console.log('Using per-person pricing model');
+    
+    // Hide pickup selection, show passenger selection
+    pickupSection.style.display = 'none';
+    passengerSection.style.display = 'block';
+    
+    // Extract and parse prices
+    passengerPrices.dewasa = parseFloat(transportData.price.dewasa?.replace('RM', '').trim()) || 0;
+    passengerPrices.kanak = parseFloat(transportData.price['kanak-kanak']?.replace('RM', '').trim()) || 0;
+    passengerPrices.bayi = parseFloat(transportData.price.bayi?.replace('RM', '').trim()) || 0;
+    
+    // Update price displays
+    document.getElementById('dewasaPrice').textContent = transportData.price.dewasa || 'RM 0';
+    document.getElementById('kanakPrice').textContent = transportData.price['kanak-kanak'] || 'RM 0';
+    document.getElementById('bayiPrice').textContent = transportData.price.bayi || 'RM 0';
+    
+    // Set a default "pickup" so booking can proceed
+    selectedPickup = {
+      name: 'Standard Booking',
+      price: 0
+    };
+    basePrice = 0; // Price will be calculated based on passengers
+    
+    // Hide vehicle selection for per-person pricing
+    const vehicleSection = document.querySelector('.vehicle-selection');
+    if (vehicleSection) {
+      vehicleSection.style.display = 'none';
+    }
+    
+    // Auto-select a default vehicle
+    selectedVehicle = {
+      id: 'standard',
+      name: 'Standard',
+      seats: 0,
+      features: [],
+      premium: 0
+    };
+    
+    updatePrice();
+    return;
+  }
+  
+  // Location-based pricing model
+  pickupSection.style.display = 'block';
+  passengerSection.style.display = 'none';
+  
+  pickupSelect.innerHTML = '<option value="">Choose a pickup location</option>';
+  
+  transportData.pickupDistricts.forEach((district, index) => {
+    const option = document.createElement('option');
+    option.value = district.price || 0;
+    option.dataset.name = district.name || `Location ${index + 1}`;
+    option.textContent = `${district.name} - RM ${district.price}`;
+    pickupSelect.appendChild(option);
+  });
+  
+  pickupSelect.addEventListener('change', handlePickupChange);
+}
+
+function loadVehicleOptions() {
+  vehicleOptions.innerHTML = '';
+  
+  vehicles.forEach(vehicle => {
+    const vehicleCard = document.createElement('div');
+    vehicleCard.className = 'vehicle-card';
+    vehicleCard.dataset.id = vehicle.id;
+    
+    vehicleCard.innerHTML = `
+      <div class="vehicle-icon">${vehicle.icon}</div>
+      <div class="vehicle-name">${vehicle.name}</div>
+      <div class="vehicle-details">${vehicle.seats} seats</div>
+      <div class="vehicle-features">${vehicle.features.join(' • ')}</div>
+    `;
+    
+    vehicleCard.addEventListener('click', () => selectVehicle(vehicle));
+    vehicleOptions.appendChild(vehicleCard);
+  });
+}
+
+function selectVehicle(vehicle) {
+  // Remove active class from all vehicles
+  document.querySelectorAll('.vehicle-card').forEach(card => {
+    card.classList.remove('active');
+  });
+  
+  // Add active class to selected vehicle
+  const selectedCard = document.querySelector(`[data-id="${vehicle.id}"]`);
+  selectedCard.classList.add('active');
+  
+  selectedVehicle = vehicle;
+  vehiclePremiumPrice = vehicle.premium;
+  
+  updatePrice();
+  validateForm();
+}
+
+function changePassengerCount(type, delta) {
+  passengerCounts[type] = Math.max(0, passengerCounts[type] + delta);
+  
+  // Update display
+  document.getElementById(`${type}Count`).value = passengerCounts[type];
+  
+  // Update total passengers
+  const total = passengerCounts.dewasa + passengerCounts.kanak + passengerCounts.bayi;
+  document.getElementById('totalPassengers').textContent = total;
+  
+  // Update selected vehicle seats for summary
+  if (selectedVehicle) {
+    selectedVehicle.seats = total;
+  }
+  
+  // Recalculate price
+  updatePrice();
+  validateForm();
+}
+
+function handlePickupChange() {
+  const selectedOption = pickupSelect.options[pickupSelect.selectedIndex];
+  
+  if (selectedOption.value) {
+    selectedPickup = {
+      name: selectedOption.dataset.name,
+      price: parseFloat(selectedOption.value)
+    };
+    basePrice = selectedPickup.price;
+    
+    updatePrice();
+    validateForm();
+  } else {
+    selectedPickup = null;
+    basePrice = 0;
+    updatePrice();
+    validateForm();
+  }
+}
+
+function updatePrice() {
+  // Check if using per-person pricing
+  const isPerPersonPricing = transportData?.price && !transportData?.pickupDistricts;
+  
+  if (isPerPersonPricing) {
+    // Calculate total based on passenger counts
+    const dewasaTotal = passengerCounts.dewasa * passengerPrices.dewasa;
+    const kanakTotal = passengerCounts.kanak * passengerPrices.kanak;
+    const bayiTotal = passengerCounts.bayi * passengerPrices.bayi;
+    
+    totalPrice = dewasaTotal + kanakTotal + bayiTotal;
+    
+    // Update price display
+    priceAmount.textContent = `RM ${totalPrice.toFixed(2)}`;
+    
+    // Show breakdown if passengers selected
+    if (passengerCounts.dewasa > 0 || passengerCounts.kanak > 0 || passengerCounts.bayi > 0) {
+      priceBreakdown.style.display = 'block';
+      priceBreakdown.innerHTML = `
+        ${passengerCounts.dewasa > 0 ? `<div class="breakdown-item"><span>Dewasa (${passengerCounts.dewasa}x)</span><span>RM ${dewasaTotal.toFixed(2)}</span></div>` : ''}
+        ${passengerCounts.kanak > 0 ? `<div class="breakdown-item"><span>Kanak-kanak (${passengerCounts.kanak}x)</span><span>RM ${kanakTotal.toFixed(2)}</span></div>` : ''}
+        ${passengerCounts.bayi > 0 ? `<div class="breakdown-item"><span>Bayi (${passengerCounts.bayi}x)</span><span>RM ${bayiTotal.toFixed(2)}</span></div>` : ''}
+      `;
+    } else {
+      priceBreakdown.style.display = 'none';
+    }
+  } else {
+    // Location-based pricing
+    totalPrice = basePrice + vehiclePremiumPrice;
+    
+    // Update price display
+    priceAmount.textContent = `RM ${totalPrice.toFixed(2)}`;
+    
+    // Show/hide breakdown
+    if (basePrice > 0 && vehiclePremiumPrice > 0) {
+      priceBreakdown.style.display = 'block';
+      baseFare.textContent = `RM ${basePrice.toFixed(2)}`;
+      vehiclePremium.textContent = `RM ${vehiclePremiumPrice.toFixed(2)}`;
+    } else {
+      priceBreakdown.style.display = 'none';
+    }
+  }
+  
+  // Validate form to enable/disable the booking button
+  validateForm();
+}
+
+function validateForm() {
+  const isPerPersonPricing = transportData?.price && !transportData?.pickupDistricts;
+  
+  let isValid = false;
+  
+  if (isPerPersonPricing) {
+    // For per-person pricing, require at least one passenger
+    const totalPassengers = passengerCounts.dewasa + passengerCounts.kanak + passengerCounts.bayi;
+    isValid = totalPassengers > 0;
+  } else {
+    // For location-based pricing, require pickup and vehicle selection
+    isValid = selectedPickup && selectedVehicle;
+  }
+  
+  if (isValid) {
+    bookButton.disabled = false;
+    errorMessage.classList.remove('show');
+  } else {
+    bookButton.disabled = true;
+  }
+  
+  return isValid;
+}
+
+function showError(message) {
+  errorText.textContent = message;
+  errorMessage.classList.add('show');
+  
+  setTimeout(() => {
+    errorMessage.classList.remove('show');
+  }, 5000);
+}
+
+function showSummary() {
+  const isPerPersonPricing = transportData?.price && !transportData?.pickupDistricts;
+  
+  if (!validateForm()) {
+    if (isPerPersonPricing) {
+      showError('Please select at least one passenger');
+    } else {
+      showError('Please select both pickup location and vehicle');
+    }
+    return;
+  }
+  
+  // Update modal content
+  summaryDestination.textContent = destinationTitle.textContent;
+  summaryPickup.textContent = selectedPickup.name;
+  
+  if (isPerPersonPricing) {
+    // Show passenger breakdown
+    const passengerList = [];
+    if (passengerCounts.dewasa > 0) passengerList.push(`${passengerCounts.dewasa} Dewasa`);
+    if (passengerCounts.kanak > 0) passengerList.push(`${passengerCounts.kanak} Kanak-kanak`);
+    if (passengerCounts.bayi > 0) passengerList.push(`${passengerCounts.bayi} Bayi`);
+    
+    summaryVehicle.textContent = 'Per-Person Pricing';
+    summaryPassengers.textContent = passengerList.join(', ');
+  } else {
+    summaryVehicle.textContent = selectedVehicle.name;
+    summaryPassengers.textContent = selectedVehicle.seats + ' passengers';
+  }
+  
+  summaryPrice.textContent = `RM ${totalPrice.toFixed(2)}`;
+  
+  // Show modal
+  confirmationModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  confirmationModal.classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+function proceedToBooking() {
+  const requiresPickup = transportData?.pickupDistricts && transportData.pickupDistricts.length > 0;
+  
+  if (!validateForm()) {
+    if (requiresPickup) {
+      showError('Please select both pickup location and vehicle');
+    } else {
+      showError('Please select a vehicle');
+    }
+    return;
+  }
+  
+  showSummary();
+}
+
+async function confirmBooking() {
+  try {
+    const isPerPersonPricing = transportData?.price && !transportData?.pickupDistricts;
+    
+    // Create booking parameters
+    const bookingParams = new URLSearchParams({
+      transportId: transportId,
+      destination: transportData.destination,
+      pickup: selectedPickup.name,
+      price: totalPrice
+    });
+    
+    if (isPerPersonPricing) {
+      // Add passenger count details
+      bookingParams.append('bookingType', 'per-person');
+      bookingParams.append('dewasa', passengerCounts.dewasa);
+      bookingParams.append('kanak', passengerCounts.kanak);
+      bookingParams.append('bayi', passengerCounts.bayi);
+      bookingParams.append('dewasaPrice', passengerPrices.dewasa);
+      bookingParams.append('kanakPrice', passengerPrices.kanak);
+      bookingParams.append('bayiPrice', passengerPrices.bayi);
+      bookingParams.append('seats', passengerCounts.dewasa + passengerCounts.kanak + passengerCounts.bayi);
+      bookingParams.append('vehicle', 'Per-Person Pricing');
+    } else {
+      // Add vehicle details
+      bookingParams.append('bookingType', 'vehicle');
+      bookingParams.append('vehicle', selectedVehicle.name);
+      bookingParams.append('seats', selectedVehicle.seats);
+    }
+    
+    // Close modal and redirect
+    closeModal();
+    window.location.href = `booking-form.html?${bookingParams.toString()}`;
+    
+  } catch (error) {
+    console.error('Error saving booking:', error);
+    showError('Failed to save booking. Please try again.');
+  }
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM Content Loaded');
+  
+  // Set a timeout in case loading gets stuck
+  setTimeout(() => {
+    if (loadingState && loadingState.style.display !== 'none') {
+      console.error('Loading timeout - forcing error state');
+      loadingState.style.display = 'none';
+      alert('Loading timed out. Please try again or check your internet connection.');
+      window.location.href = 'transports.html';
+    }
+  }, 10000); // 10 second timeout
+  
+  loadTransportData();
+  
+  // Close modal on outside click
+  confirmationModal.addEventListener('click', (e) => {
+    if (e.target === confirmationModal) {
+      closeModal();
+    }
+  });
+  
+  // Close modal on ESC key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && confirmationModal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+});
+
+// Expose functions to global scope for onclick handlers
+window.showSummary = showSummary;
+window.proceedToBooking = proceedToBooking;
+window.closeModal = closeModal;
+window.confirmBooking = confirmBooking;
+window.changePassengerCount = changePassengerCount;
+</script>
+<script src="js/cart.js"></script>
+</body>
+</html>

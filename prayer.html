@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer Time | Tiram Travel</title>
+
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6f9;
+}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  background:var(--bg);
+}
+
+/* HEADER */
+.header{
+  background:var(--primary);
+  color:white;
+  padding:14px;
+  display:flex;
+  align-items:center;
+}
+.header i{
+  cursor:pointer;
+}
+.header h2{
+  flex:1;
+  text-align:center;
+  margin:0;
+  font-size:18px;
+}
+
+/* CONTENT */
+.container{
+  padding:16px;
+}
+
+/* SEARCH */
+.search{
+  background:white;
+  padding:14px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.search input{
+  border:none;
+  outline:none;
+  width:100%;
+}
+.search button{
+  background:var(--secondary);
+  border:none;
+  color:white;
+  padding:8px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* NEXT PRAYER */
+.next{
+  background:linear-gradient(135deg,#0f766e,#115e59);
+  color:white;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  margin-bottom:16px;
+}
+.next small{
+  font-size:13px;
+  opacity:0.9;
+}
+.next h1{
+  margin:10px 0;
+  font-size:32px;
+}
+.next p{
+  font-size:15px;
+}
+
+/* DATE */
+.date{
+  text-align:center;
+  margin-bottom:12px;
+  font-size:14px;
+  color:#374151;
+}
+
+/* PRAYER LIST */
+.card{
+  background:white;
+  border-radius:16px;
+  padding:16px;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid #e5e7eb;
+}
+.row:last-child{
+  border-bottom:none;
+}
+.time{
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <i class="fa fa-arrow-left" onclick="goBack()"></i>
+  <h2>Prayer Time</h2>
+</div>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <div class="search">
+    <i class="fa fa-location-dot"></i>
+    <input id="city" placeholder="Enter city (e.g. Makkah, Kuala Lumpur)">
+    <button onclick="getPrayer()">Search</button>
+  </div>
+
+  <!-- DATE -->
+  <div class="date">
+    <div id="gregorian"></div>
+    <div id="hijri"></div>
+  </div>
+
+  <!-- NEXT PRAYER -->
+  <div class="next" id="nextBox" style="display:none">
+    <small>Next Prayer</small>
+    <h1 id="nextName"></h1>
+    <p id="countdown"></p>
+  </div>
+
+  <!-- PRAYER TIMES -->
+  <div class="card" id="prayerCard" style="display:none">
+    <div class="row"><span>Fajr</span><span class="time" id="Fajr"></span></div>
+    <div class="row"><span>Dhuhr</span><span class="time" id="Dhuhr"></span></div>
+    <div class="row"><span>Asr</span><span class="time" id="Asr"></span></div>
+    <div class="row"><span>Maghrib</span><span class="time" id="Maghrib"></span></div>
+    <div class="row"><span>Isha</span><span class="time" id="Isha"></span></div>
+  </div>
+
+</div>
+
+<script>
+let timer;
+
+function goBack(){
+  window.history.back();
+}
+
+async function getPrayer(){
+  const city = document.getElementById("city").value;
+  if(!city) return alert("Please enter a city");
+
+  const res = await fetch(
+    `https://api.aladhan.com/v1/timingsByCity?city=${city}&country=&method=2`
+  );
+  const data = await res.json();
+  if(data.code !== 200) return alert("Location not found");
+
+  const t = data.data.timings;
+
+  // Show dates
+  document.getElementById("gregorian").innerText =
+    data.data.date.readable;
+  document.getElementById("hijri").innerText =
+    `${data.data.date.hijri.day} ${data.data.date.hijri.month.en} ${data.data.date.hijri.year}`;
+
+  // Show prayer times
+  ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p=>{
+    document.getElementById(p).innerText = t[p];
+  });
+
+  document.getElementById("prayerCard").style.display = "block";
+
+  // Next prayer calculation
+  findNextPrayer(t);
+}
+
+function findNextPrayer(times){
+  if(timer) clearInterval(timer);
+
+  const now = new Date();
+  let nextPrayer = null;
+  let nextTime = null;
+
+  for(const p of ["Fajr","Dhuhr","Asr","Maghrib","Isha"]){
+    const [h,m] = times[p].split(":");
+    const t = new Date();
+    t.setHours(h,m,0);
+    if(t > now){
+      nextPrayer = p;
+      nextTime = t;
+      break;
+    }
+  }
+
+  if(!nextPrayer){
+    nextPrayer = "Fajr";
+    const [h,m] = times.Fajr.split(":");
+    nextTime = new Date();
+    nextTime.setDate(nextTime.getDate()+1);
+    nextTime.setHours(h,m,0);
+  }
+
+  document.getElementById("nextName").innerText =
+    `${nextPrayer} ${nextTime.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`;
+  document.getElementById("nextBox").style.display = "block";
+
+  timer = setInterval(()=>{
+    const diff = nextTime - new Date();
+    if(diff <= 0) return clearInterval(timer);
+
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+
+    document.getElementById("countdown").innerText =
+      `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  },1000);
+}
+</script>
+
+</body>
+</html>

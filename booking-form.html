@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Pakej | Tiram Travel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:16px;
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.back-btn{
+  position:absolute;
+  left:16px;
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:24px;
+  cursor:pointer;
+  padding:0;
+}
+.container{
+  max-width:1000px;
+  margin:20px auto;
+  padding:16px;
+}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+.section-title{
+  font-size:18px;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:16px;
+  padding-bottom:8px;
+  border-bottom:2px solid #f0f3f8;
+}
+.form-group{
+  margin-bottom:16px;
+}
+.form-group label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:500;
+  font-size:14px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  font-size:14px;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  outline:none;
+  border-color:var(--secondary);
+}
+.row{
+  display:flex;
+  gap:12px;
+  margin-bottom:16px;
+}
+.row .form-group{
+  flex:1;
+  margin-bottom:0;
+}
+.summary-box{
+  background:#f9fafc;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:20px;
+  border-left:4px solid var(--secondary);
+}
+.summary-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  padding-bottom:8px;
+  border-bottom:1px solid #eee;
+}
+.summary-item:last-child{
+  border-bottom:none;
+  font-weight:600;
+  color:var(--primary);
+  font-size:16px;
+}
+.btn{
+  padding:12px 24px;
+  border:none;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  background:var(--secondary);
+  color:#fff;
+  cursor:pointer;
+  transition:background 0.3s;
+}
+.btn:hover{
+  background:#b89240;
+}
+.btn-secondary{
+  background:#6c757d;
+}
+.btn-secondary:hover{
+  background:#5a6268;
+}
+.btn-full{
+  width:100%;
+  padding:14px;
+  font-size:16px;
+  margin-top:20px;
+}
+.required{
+  color:#dc3545;
+}
+.upload-section{
+  background:#f8f9fa;
+  padding:16px;
+  border-radius:10px;
+  margin-bottom:16px;
+  border:2px dashed #dee2e6;
+}
+.upload-section h4{
+  margin-top:0;
+  margin-bottom:12px;
+  color:var(--primary);
+  font-size:16px;
+}
+.upload-item{
+  margin-bottom:16px;
+}
+.upload-item label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:500;
+}
+.upload-item .file-info{
+  font-size:12px;
+  color:#666;
+  margin-top:4px;
+}
+.file-input-container{
+  position:relative;
+}
+.file-input{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  background:#fff;
+  cursor:pointer;
+}
+.file-name{
+  font-size:13px;
+  color:#666;
+  margin-top:5px;
+  display:none;
+}
+.file-name.show{
+  display:block;
+}
+.mahram-form{
+  background:#f0f7ff;
+  padding:16px;
+  border-radius:10px;
+  margin-top:16px;
+  border:1px solid #c9dfff;
+}
+.mahram-form h5{
+  margin-top:0;
+  margin-bottom:12px;
+  color:var(--primary);
+  font-size:15px;
+}
+.category-badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  margin-left:10px;
+  text-transform:uppercase;
+}
+.category-badge.umrah{
+  background:#d4edda;
+  color:#155724;
+}
+.category-badge.travel{
+  background:#cce5ff;
+  color:#004085;
+}
+.loading{
+  display:none;
+  text-align:center;
+  padding:20px;
+}
+.loading.show{
+  display:block;
+}
+.upload-status{
+  display:none;
+  padding:8px;
+  border-radius:6px;
+  margin-top:5px;
+  font-size:12px;
+}
+.upload-status.success{
+  display:block;
+  background:#d4edda;
+  color:#155724;
+  border:1px solid #c3e6cb;
+}
+.upload-status.error{
+  display:block;
+  background:#f8d7da;
+  color:#721c24;
+  border:1px solid #f5c6cb;
+}
+.participant-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+  overflow-x:auto;
+  padding-bottom:5px;
+}
+.participant-tab{
+  padding:10px 20px;
+  background:#f8f9fa;
+  border:2px solid #dee2e6;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:500;
+  transition:all 0.3s;
+  white-space:nowrap;
+  min-width:120px;
+  text-align:center;
+}
+.participant-tab.active{
+  background:var(--secondary);
+  color:white;
+  border-color:var(--secondary);
+}
+.participant-tab:hover:not(.active){
+  background:#e9ecef;
+}
+.participant-section{
+  display:none;
+}
+.participant-section.active{
+  display:block;
+}
+.participant-info{
+  background:#f8f9fa;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+  position:relative;
+}
+.participant-info h5{
+  margin-top:0;
+  margin-bottom:10px;
+  color:var(--primary);
+  font-size:16px;
+}
+.remove-participant-btn{
+  background:#dc3545;
+  color:white;
+  border:none;
+  padding:6px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:12px;
+  position:absolute;
+  right:15px;
+  top:15px;
+}
+.remove-participant-btn:hover{
+  background:#c82333;
+}
+.tab-number{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  background:rgba(255,255,255,0.2);
+  border-radius:50%;
+  margin-right:8px;
+}
+.error-message{
+  color:#dc3545;
+  font-size:14px;
+  margin-top:5px;
+  display:none;
+}
+.error-message.show{
+  display:block;
+}
+.participant-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+  padding-bottom:10px;
+  border-bottom:1px solid #dee2e6;
+}
+.participant-header select{
+  flex:1;
+  max-width:200px;
+  font-size:16px;
+  padding:14px;
+}
+.participant-header input{
+  flex:2;
+  font-size:16px;
+  padding:14px;
+}
+.passenger-documents{
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <button class="back-btn" onclick="goBack()">←</button>
+  <span>Daftar Pakej</span>
+</div>
+
+<div class="container">
+
+  <!-- BOOKING SUMMARY -->
+  <div class="card">
+    <div class="section-title">Ringkasan Pakej 
+      <span id="categoryBadge" class="category-badge"></span>
+    </div>
+    <div id="packageSummary">
+      <!-- Will be filled by JavaScript -->
+    </div>
+  </div>
+
+  <!-- DOCUMENT UPLOAD SECTION -->
+  <div class="card" id="documentSection">
+    <div class="section-title">Maklumat Penumpang & Dokumen</div>
+    
+    <!-- PARTICIPANT TABS -->
+    <div id="participantTabs" class="participant-tabs">
+      <!-- Tabs will be generated here -->
+    </div>
+    
+    <!-- PARTICIPANT SECTIONS -->
+    <div id="participantSections">
+      <!-- Sections will be generated here -->
+    </div>
+    
+    <button class="btn btn-full" onclick="addParticipant()" id="addParticipantBtn">
+      <span>+</span> Tambah Penumpang
+    </button>
+  </div>
+
+  <!-- MAHRAM INFORMATION (For Umrah Only) -->
+  <div class="card" id="mahramSection" style="display: none;">
+    <div class="section-title">Maklumat Mahram (Wanita Sahaja)</div>
+    
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Mahram <span class="required">*</span></label>
+        <input type="text" id="mahramName" placeholder="Nama penuh mahram">
+      </div>
+      <div class="form-group">
+        <label>Hubungan <span class="required">*</span></label>
+        <select id="mahramRelationship">
+          <option value="">Pilih Hubungan</option>
+          <option value="suami">Suami</option>
+          <option value="bapa">Bapa</option>
+          <option value="abang">Abang</option>
+          <option value="anak_lelaki">Anak Lelaki</option>
+          <option value="bapa_mentua">Bapa Mentua</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="form-group">
+        <label>No. IC/Passport Mahram <span class="required">*</span></label>
+        <input type="text" id="mahramIC" placeholder="No. IC/Passport mahram">
+      </div>
+      <div class="form-group">
+        <label>No. Telefon Mahram <span class="required">*</span></label>
+        <input type="tel" id="mahramPhone" placeholder="Contoh: 012-345-6789">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label>Alamat Mahram <span class="required">*</span></label>
+      <textarea id="mahramAddress" rows="2" placeholder="Alamat penuh mahram"></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label>Email Mahram <span class="required">*</span></label>
+      <input type="email" id="mahramEmail" placeholder="email@contoh.com">
+    </div>
+  </div>
+
+  <!-- SUMMARY AND ACTIONS -->
+  <div class="card">
+    <div class="summary-box">
+      <div class="summary-item">
+        <span>Jumlah Deposit (RM300 x <span id="personCount">1</span> orang):</span>
+        <span id="depositDisplay">RM 300</span>
+      </div>
+      <div class="summary-item">
+        <span>Jumlah Keseluruhan Pakej:</span>
+        <span id="totalDisplay">RM 0</span>
+      </div>
+      <div class="summary-item">
+        <span>Baki Perlu Dibayar:</span>
+        <span id="balanceDisplay">RM 0</span>
+      </div>
+    </div>
+    
+    <!-- RECEIPT UPLOAD SECTION (for transport bookings) -->
+    <div id="receiptUploadSection" style="display:none; margin-top:20px;">
+      <div class="upload-section">
+        <h4><i class="fas fa-receipt"></i> Upload Payment Receipt</h4>
+        <p style="font-size:14px; color:#666; margin-bottom:16px;">
+          Please upload your payment receipt to complete the reservation.
+        </p>
+        
+        <div class="upload-item">
+          <label>Payment Receipt <span class="required">*</span></label>
+          <input type="file" 
+                 class="file-input" 
+                 id="transportReceiptFile" 
+                 accept="image/*,.pdf"
+                 onchange="handleTransportReceiptUpload(event)">
+          <div class="file-info">
+            Accepted formats: JPG, PNG, PDF (Max 5MB)
+          </div>
+          <div class="file-name" id="transportReceiptFileName"></div>
+          <div id="receiptUploadProgress" style="margin-top:8px;display:none;">
+            <div style="background:#e9ecef;border-radius:10px;overflow:hidden;height:8px;">
+              <div id="receiptProgressBar" style="background:#28a745;height:100%;width:0%;transition:width 0.3s;"></div>
+            </div>
+            <div id="receiptProgressText" style="font-size:12px;color:#666;margin-top:4px;">Uploading...</div>
+          </div>
+        </div>
+        
+        <button class="btn btn-full" 
+                onclick="submitTransportBooking()" 
+                id="submitTransportBtn" 
+                disabled
+                style="background:#28a745;">
+          <i class="fas fa-check-circle"></i> Complete Reservation
+        </button>
+      </div>
+    </div>
+    
+    <div class="error-message" id="formError"></div>
+    
+    <button class="btn btn-full" onclick="validateAndProceedToPayment()" id="proceedBtn">📄 Semak & Teruskan ke Pembayaran</button>
+    
+    <div id="pdfPreviewSection" style="display:none; margin-top:20px;">
+      <div style="background:#f8f9fa; padding:15px; border-radius:10px;">
+        <h4 style="margin-top:0;">PDF Telah Dihasilkan</h4>
+        <p>Semak maklumat di bawah sebelum meneruskan ke pembayaran:</p>
+        
+        <div id="previewContent" style="background:white; padding:15px; border-radius:8px; margin:10px 0; max-height:300px; overflow-y:auto;"></div>
+        
+        <div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+          <button class="btn" onclick="editInformation()" style="flex:1;">✏️ Edit Maklumat</button>
+          <button class="btn" onclick="proceedToPayment()" style="flex:1;">✅ Teruskan ke Pembayaran</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Global variables
+let bookingData = {};
+let uploadedFiles = {};
+let currentCategory = '';
+let bookingId = '';
+let totalParticipants = 1;
+let participants = [];
+let isPDFGenerated = false;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  loadURLData();
+  initializeParticipants();
+  setupEventListeners();
+  
+  // Add event listener untuk debug
+  document.getElementById('proceedBtn').addEventListener('click', function(e) {
+    console.log('Proceed button clicked');
+  });
+});
+
+function loadURLData() {
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  // Populate bookingData object
+  for (const [key, value] of urlParams.entries()) {
+    bookingData[key] = value;
+  }
+  
+  displayPackageSummary();
+}
+
+function displayPackageSummary() {
+  const summaryDiv = document.getElementById('packageSummary');
+  const categoryBadge = document.getElementById('categoryBadge');
+  
+  // Check if this is a transport booking
+  const isTransport = bookingData.transportId || bookingData.vehicle;
+  
+  if (isTransport) {
+    // Handle transport booking
+    const isPerPerson = bookingData.bookingType === 'per-person';
+    const totalPersons = parseInt(bookingData.seats) || 1;
+    const totalPackageCost = parseFloat(bookingData.price) || 0;
+    const depositAmount = 0; // No deposit for transport
+    const balance = totalPackageCost;
+    
+    // Display category badge
+    currentCategory = 'transport';
+    categoryBadge.textContent = 'TRANSPORT';
+    categoryBadge.className = 'category-badge travel';
+    
+    let detailsHTML = '';
+    
+    if (isPerPerson) {
+      // Per-person pricing breakdown
+      const dewasa = parseInt(bookingData.dewasa) || 0;
+      const kanak = parseInt(bookingData.kanak) || 0;
+      const bayi = parseInt(bookingData.bayi) || 0;
+      const dewasaPrice = parseFloat(bookingData.dewasaPrice) || 0;
+      const kanakPrice = parseFloat(bookingData.kanakPrice) || 0;
+      const bayiPrice = parseFloat(bookingData.bayiPrice) || 0;
+      
+      detailsHTML = `
+        <div>🚗 ${bookingData.destination || 'Transport Service'}</div>
+        <div style="margin-top:10px;">
+          <strong>Passengers:</strong>
+        </div>
+        ${dewasa > 0 ? `<div>👨 Dewasa: ${dewasa} x RM${dewasaPrice} = RM${(dewasa * dewasaPrice).toFixed(2)}</div>` : ''}
+        ${kanak > 0 ? `<div>👦 Kanak-kanak: ${kanak} x RM${kanakPrice} = RM${(kanak * kanakPrice).toFixed(2)}</div>` : ''}
+        ${bayi > 0 ? `<div>👶 Bayi: ${bayi} x RM${bayiPrice} = RM${(bayi * bayiPrice).toFixed(2)}</div>` : ''}
+        <div style="margin-top:10px;">
+          <strong>Total Passengers:</strong> ${totalPersons}
+        </div>
+      `;
+    } else {
+      // Vehicle-based booking
+      detailsHTML = `
+        <div>🚗 Vehicle: ${bookingData.vehicle || 'Standard'}</div>
+        <div>👥 Capacity: ${bookingData.seats || 1} passengers</div>
+        <div style="margin-top:10px;">
+          <strong>Bilangan Penumpang:</strong> ${totalPersons} orang
+        </div>
+      `;
+    }
+    
+    summaryDiv.innerHTML = `
+      <div style="margin-bottom:12px;">
+        <strong>${bookingData.destination || 'Transport Service'}</strong><br>
+        ${bookingData.pickup ? `📍 ${bookingData.pickup}` : ''}
+      </div>
+      <div style="color:#666;font-size:14px;">
+        ${detailsHTML}
+      </div>
+    `;
+    
+    // Update payment display
+    document.getElementById('personCount').textContent = totalPersons;
+    document.getElementById('depositDisplay').textContent = `RM 0`;
+    document.getElementById('totalDisplay').textContent = `RM ${totalPackageCost.toLocaleString('en-MY')}`;
+    document.getElementById('balanceDisplay').textContent = `RM ${balance.toLocaleString('en-MY')}`;
+    
+    // For transport bookings, show participant forms but hide receipt upload
+    // Keep the proceed to payment button visible
+    document.getElementById('receiptUploadSection').style.display = 'none';
+    document.getElementById('proceedBtn').style.display = 'block';
+    document.getElementById('participantTabs').style.display = 'flex';
+    document.getElementById('participantSections').style.display = 'block';
+    document.getElementById('mahramSection').style.display = 'none';
+  } else {
+    // Handle package booking (original code)
+    const totalPersons = parseInt(bookingData.totalPersons) || 1;
+    const depositAmount = parseInt(bookingData.depositAmount) || 0;
+    const totalPackageCost = parseFloat(bookingData.totalPackageCost) || 0;
+    const balance = totalPackageCost - depositAmount;
+    
+    // Display category badge
+    currentCategory = bookingData.category || 'travel';
+    if (currentCategory === 'umrah') {
+      categoryBadge.textContent = 'UMRAH';
+      categoryBadge.className = 'category-badge umrah';
+    } else {
+      categoryBadge.textContent = 'TRAVEL';
+      categoryBadge.className = 'category-badge travel';
+    }
+    
+    summaryDiv.innerHTML = `
+      <div style="margin-bottom:12px;">
+        <strong>${bookingData.packageName || 'Pakej'}</strong><br>
+        ${bookingData.dates || ''} • ${bookingData.days || ''}
+      </div>
+      <div style="color:#666;font-size:14px;">
+        <div>✈ ${bookingData.airline || 'Akan dimaklumkan'}</div>
+        ${bookingData.hotelMakkah ? `<div>🏨 Makkah: ${bookingData.hotelMakkah}</div>` : ''}
+        ${bookingData.hotelMadinah ? `<div>🏨 Madinah: ${bookingData.hotelMadinah}</div>` : ''}
+        ${bookingData.accommodation ? `<div>🏨 Penginapan: ${bookingData.accommodation}</div>` : ''}
+        <div style="margin-top:10px;">
+          <strong>Bilangan Penumpang:</strong> ${totalPersons} orang
+        </div>
+      </div>
+    `;
+    
+    // Update payment display
+    document.getElementById('personCount').textContent = totalPersons;
+    document.getElementById('depositDisplay').textContent = `RM ${depositAmount.toLocaleString('en-MY')}`;
+    document.getElementById('totalDisplay').textContent = `RM ${totalPackageCost.toLocaleString('en-MY')}`;
+    document.getElementById('balanceDisplay').textContent = `RM ${balance.toLocaleString('en-MY')}`;
+  }
+  
+  // Limit participants based on total persons
+  const isTransport = bookingData.transportId || bookingData.vehicle;
+  const totalPersons = isTransport ? parseInt(bookingData.seats) || 1 : parseInt(bookingData.totalPersons) || 1;
+  const addBtn = document.getElementById('addParticipantBtn');
+  if (totalParticipants >= totalPersons) {
+    addBtn.disabled = true;
+    addBtn.style.opacity = '0.5';
+    addBtn.style.cursor = 'not-allowed';
+  }
+  
+  // Show/hide mahram section based on category
+  const mahramSection = document.getElementById('mahramSection');
+  if (currentCategory === 'umrah') {
+    mahramSection.style.display = 'block';
+  } else {
+    mahramSection.style.display = 'none';
+  }
+}
+
+function initializeParticipants() {
+  // Check if this is a transport booking
+  const isTransport = bookingData.transportId || bookingData.vehicle;
+  const totalPersons = isTransport ? parseInt(bookingData.seats) || 1 : parseInt(bookingData.totalPersons) || 1;
+  
+  const tabsContainer = document.getElementById('participantTabs');
+  const sectionsContainer = document.getElementById('participantSections');
+  
+  // Clear existing content
+  tabsContainer.innerHTML = '';
+  sectionsContainer.innerHTML = '';
+  
+  // Create participants based on total persons
+  participants = [];
+  for (let i = 0; i < totalPersons; i++) {
+    const participantIndex = i;
+    participants.push({
+      index: participantIndex,
+      title: '',
+      name: '',
+      ic: '',
+      dob: '',
+      gender: '',
+      uploadedDocuments: {}
+    });
+    
+    // Create tab
+    const tab = document.createElement('div');
+    tab.className = i === 0 ? 'participant-tab active' : 'participant-tab';
+    tab.dataset.index = participantIndex;
+    tab.innerHTML = `<span class="tab-number">${participantIndex + 1}</span> ${i === 0 ? 'Ketua' : 'Penumpang ' + (participantIndex + 1)}`;
+    tab.onclick = () => switchParticipantTab(participantIndex);
+    tabsContainer.appendChild(tab);
+    
+    // Create section
+    const section = document.createElement('div');
+    section.className = i === 0 ? 'participant-section active' : 'participant-section';
+    section.dataset.index = participantIndex;
+    section.innerHTML = createParticipantSection(participantIndex);
+    sectionsContainer.appendChild(section);
+  }
+  
+  totalParticipants = totalPersons;
+  
+  // Setup file listeners for all participants
+  setupFileListeners();
+}
+
+function createParticipantSection(index) {
+  const isFirst = index === 0;
+  const isUmrah = currentCategory === 'umrah';
+  
+  // Determine title options based on index
+  const titleOptions = isFirst ? `
+    <option value="">Pilih Gelaran</option>
+    <option value="Mr">Mr</option>
+    <option value="Mrs">Mrs</option>
+    <option value="Miss">Miss</option>
+    <option value="Ms">Ms</option>
+    <option value="Hj">Hj</option>
+    <option value="Hjh">Hjh</option>
+  ` : `
+    <option value="">Pilih Gelaran</option>
+    <option value="Mr">Mr</option>
+    <option value="Mrs">Mrs</option>
+    <option value="Miss">Miss</option>
+    <option value="Ms">Ms</option>
+    <option value="Hj">Hj</option>
+    <option value="Hjh">Hjh</option>
+    <option value="anak">Anak</option>
+  `;
+  
+  // Determine section title
+  const sectionTitle = isFirst ? 'Ketua Jemaah (Penumpang 1)' : `Penumpang ${index + 1}`;
+  
+  // Create documents section based on category
+  let documentsHTML = '';
+  if (isUmrah) {
+    documentsHTML = `
+      <div class="upload-section">
+        <h4>📄 Dokumen Wajib Umrah (Boleh Dimuat Naik Sekarang atau Kemudian)</h4>
+        
+        <div class="upload-item">
+          <label>1. Salinan Passport</label>
+          <div class="file-input-container">
+            <input type="file" class="file-input passenger-doc" data-passenger="${index + 1}" data-doc-type="passport" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="file-name" id="passenger${index + 1}PassportFileName">No file chosen</div>
+          </div>
+          <div class="file-info">(Format: PDF, JPG, PNG | Maks: 5MB)</div>
+          <div class="error-message" id="passenger${index + 1}PassportError"></div>
+        </div>
+        
+        <div class="upload-item">
+          <label>2. Sijil Suntikan ACYW-135</label>
+          <div class="file-input-container">
+            <input type="file" class="file-input passenger-doc" data-passenger="${index + 1}" data-doc-type="vaccine" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="file-name" id="passenger${index + 1}VaccineFileName">No file chosen</div>
+          </div>
+          <div class="file-info">(Vaksin Meningococcal Wajib)</div>
+          <div class="error-message" id="passenger${index + 1}VaccineError"></div>
+        </div>
+        
+        <div class="upload-item">
+          <label>3. Gambar Visa (3 Keping)</label>
+          <div class="file-input-container">
+            <input type="file" class="file-input passenger-doc" data-passenger="${index + 1}" data-doc-type="visa" accept=".jpg,.jpeg,.png" multiple>
+            <div class="file-name" id="passenger${index + 1}VisaPhotosFileName">No file chosen</div>
+          </div>
+          <div class="file-info">(Ukuran Passport: 50mm x 50mm | Latar belakang putih)</div>
+          <div class="error-message" id="passenger${index + 1}VisaPhotosError"></div>
+        </div>
+      </div>
+    `;
+  } else {
+    documentsHTML = `
+      <div class="upload-section">
+        <h4>✈️ Dokumen Wajib Travel (Boleh Dimuat Naik Sekarang atau Kemudian)</h4>
+        
+        <div class="upload-item">
+          <label>1. Salinan Passport/IC</label>
+          <div class="file-input-container">
+            <input type="file" class="file-input passenger-doc" data-passenger="${index + 1}" data-doc-type="travel_passport" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="file-name" id="passenger${index + 1}TravelPassportFileName">No file chosen</div>
+          </div>
+          <div class="file-info">(Passport untuk perjalanan luar negara / IC untuk tempatan)</div>
+          <div class="error-message" id="passenger${index + 1}TravelPassportError"></div>
+        </div>
+        
+        <div class="upload-item">
+          <label>2. Sijil Vaksin (Jika diperlukan)</label>
+          <div class="file-input-container">
+            <input type="file" class="file-input passenger-doc" data-passenger="${index + 1}" data-doc-type="travel_vaccine" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="file-name" id="passenger${index + 1}TravelVaccineFileName">No file chosen</div>
+          </div>
+          <div class="file-info">(Tertakluk kepada destinasi perjalanan)</div>
+        </div>
+        
+        <div class="upload-item">
+          <label>3. Gambar Passport (2 keping)</label>
+          <div class="file-input-container">
+            <input type="file" class="file-input passenger-doc" data-passenger="${index + 1}" data-doc-type="travel_photos" accept=".jpg,.jpeg,.png">
+            <div class="file-name" id="passenger${index + 1}TravelPhotosFileName">No file chosen</div>
+          </div>
+          <div class="file-info">(Untuk pengurusan visa jika diperlukan)</div>
+        </div>
+      </div>
+    `;
+  }
+  
+  return `
+    <div class="participant-info">
+      <h5>${sectionTitle}</h5>
+      
+      <div class="participant-header">
+        <select class="participant-title" data-index="${index}">
+          ${titleOptions}
+        </select>
+        <input type="text" class="participant-name" data-index="${index}" placeholder="Nama penuh">
+      </div>
+      
+      <div class="row">
+        <div class="form-group">
+          <label>No. IC/Passport <span class="required">*</span></label>
+          <input type="text" class="participant-ic" data-index="${index}" placeholder="Contoh: A12345678">
+        </div>
+        <div class="form-group">
+          <label>Tarikh Lahir <span class="required">*</span></label>
+          <input type="date" class="participant-dob" data-index="${index}" max="${new Date().toISOString().split('T')[0]}">
+        </div>
+      </div>
+      
+      ${isFirst ? `
+      <div class="form-group">
+        <label>No. Telefon <span class="required">*</span></label>
+        <input type="tel" class="participant-phone" data-index="${index}" placeholder="Contoh: 012-345-6789">
+      </div>
+      
+      <div class="form-group">
+        <label>Alamat Line 1 <span class="required">*</span></label>
+        <input type="text" class="participant-address1" data-index="${index}" placeholder="No. & Nama Jalan">
+      </div>
+      
+      <div class="form-group">
+        <label>Alamat Line 2</label>
+        <input type="text" class="participant-address2" data-index="${index}" placeholder="Taman/Kampung">
+      </div>
+      
+      <div class="row">
+        <div class="form-group">
+          <label>Alamat Line 3</label>
+          <input type="text" class="participant-address3" data-index="${index}" placeholder="Bandar">
+        </div>
+        <div class="form-group">
+          <label>Poskod <span class="required">*</span></label>
+          <input type="text" class="participant-postcode" data-index="${index}" placeholder="12345">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Negeri <span class="required">*</span></label>
+        <select class="participant-state" data-index="${index}">
+          <option value="">Pilih Negeri</option>
+          <option value="Johor">Johor</option>
+          <option value="Kedah">Kedah</option>
+          <option value="Kelantan">Kelantan</option>
+          <option value="Melaka">Melaka</option>
+          <option value="Negeri Sembilan">Negeri Sembilan</option>
+          <option value="Pahang">Pahang</option>
+          <option value="Pulau Pinang">Pulau Pinang</option>
+          <option value="Perak">Perak</option>
+          <option value="Perlis">Perlis</option>
+          <option value="Sabah">Sabah</option>
+          <option value="Sarawak">Sarawak</option>
+          <option value="Selangor">Selangor</option>
+          <option value="Terengganu">Terengganu</option>
+          <option value="Wilayah Persekutuan Kuala Lumpur">WP Kuala Lumpur</option>
+          <option value="Wilayah Persekutuan Labuan">WP Labuan</option>
+          <option value="Wilayah Persekutuan Putrajaya">WP Putrajaya</option>
+        </select>
+      </div>
+      ` : ''}
+      
+      ${index > 0 ? `<button class="remove-participant-btn" onclick="removeParticipant(${index})" type="button">✕ Padam</button>` : ''}
+    </div>
+    
+    <div class="passenger-documents">
+      ${documentsHTML}
+    </div>
+  `;
+}
+
+function switchParticipantTab(index) {
+  // Update tabs
+  document.querySelectorAll('.participant-tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  document.querySelector(`.participant-tab[data-index="${index}"]`).classList.add('active');
+  
+  // Update sections
+  document.querySelectorAll('.participant-section').forEach(section => {
+    section.classList.remove('active');
+  });
+  document.querySelector(`.participant-section[data-index="${index}"]`).classList.add('active');
+}
+
+function addParticipant() {
+  const totalPersons = parseInt(bookingData.totalPersons) || 1;
+  
+  if (totalParticipants >= totalPersons) {
+    alert(`Maksimum ${totalPersons} penumpang sahaja.`);
+    return;
+  }
+  
+  const participantIndex = totalParticipants;
+  participants.push({
+    index: participantIndex,
+    title: '',
+    name: '',
+    ic: '',
+    dob: '',
+    gender: '',
+    uploadedDocuments: {}
+  });
+  
+  // Create tab
+  const tabsContainer = document.getElementById('participantTabs');
+  const tab = document.createElement('div');
+  tab.className = 'participant-tab';
+  tab.dataset.index = participantIndex;
+  tab.innerHTML = `<span class="tab-number">${participantIndex + 1}</span> Penumpang ${participantIndex + 1}`;
+  tab.onclick = () => switchParticipantTab(participantIndex);
+  tabsContainer.appendChild(tab);
+  
+  // Create section
+  const sectionsContainer = document.getElementById('participantSections');
+  const section = document.createElement('div');
+  section.className = 'participant-section';
+  section.dataset.index = participantIndex;
+  section.innerHTML = createParticipantSection(participantIndex);
+  sectionsContainer.appendChild(section);
+  
+  totalParticipants++;
+  
+  // Update participant count display
+  document.getElementById('personCount').textContent = totalParticipants;
+  const depositAmount = totalParticipants * 300;
+  document.getElementById('depositDisplay').textContent = `RM ${depositAmount.toLocaleString('en-MY')}`;
+  
+  // Setup file listeners for new participant
+  setupFileListeners();
+  
+  // Switch to new tab
+  switchParticipantTab(participantIndex);
+  
+  // Disable add button if max reached
+  if (totalParticipants >= totalPersons) {
+    const addBtn = document.getElementById('addParticipantBtn');
+    addBtn.disabled = true;
+    addBtn.style.opacity = '0.5';
+    addBtn.style.cursor = 'not-allowed';
+  }
+}
+
+function removeParticipant(index) {
+  if (index === 0) {
+    alert('Ketua jemaah tidak boleh dipadam.');
+    return;
+  }
+  
+  if (!confirm(`Padam penumpang ${index + 1}?`)) return;
+  
+  // Remove from array
+  participants = participants.filter(p => p.index !== index);
+  
+  // Update indices
+  participants.forEach((p, i) => {
+    p.index = i;
+  });
+  
+  totalParticipants--;
+  
+  // Remove tab
+  document.querySelector(`.participant-tab[data-index="${index}"]`).remove();
+  
+  // Remove section
+  document.querySelector(`.participant-section[data-index="${index}"]`).remove();
+  
+  // Update remaining tabs and sections
+  document.querySelectorAll('.participant-tab').forEach((tab, i) => {
+    tab.dataset.index = i;
+    const tabNumber = tab.querySelector('.tab-number');
+    if (tabNumber) tabNumber.textContent = i + 1;
+    tab.innerHTML = `<span class="tab-number">${i + 1}</span> ${i === 0 ? 'Ketua' : 'Penumpang ' + (i + 1)}`;
+  });
+  
+  document.querySelectorAll('.participant-section').forEach((section, i) => {
+    section.dataset.index = i;
+    const header = section.querySelector('h5');
+    if (header) header.textContent = i === 0 ? 'Ketua Jemaah (Penumpang 1)' : `Penumpang ${i + 1}`;
+    
+    // Update all input data-index attributes
+    section.querySelectorAll('[data-index]').forEach(input => {
+      input.setAttribute('data-index', i);
+    });
+  });
+  
+  // Update participant count display
+  document.getElementById('personCount').textContent = totalParticipants;
+  const depositAmount = totalParticipants * 300;
+  document.getElementById('depositDisplay').textContent = `RM ${depositAmount.toLocaleString('en-MY')}`;
+  
+  // Enable add button
+  const addBtn = document.getElementById('addParticipantBtn');
+  addBtn.disabled = false;
+  addBtn.style.opacity = '1';
+  addBtn.style.cursor = 'pointer';
+  
+  // Switch to first tab
+  switchParticipantTab(0);
+}
+
+function setupEventListeners() {
+  // Auto-format phone numbers
+  document.addEventListener('input', function(e) {
+    if (e.target.matches('[type="tel"]')) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 3 && value.length <= 6) {
+        value = value.replace(/(\d{3})(\d{1,3})/, '$1-$2');
+      } else if (value.length > 6) {
+        value = value.replace(/(\d{3})(\d{3})(\d{1,4})/, '$1-$2-$3');
+      }
+      e.target.value = value;
+    }
+    
+    // Auto-format IC numbers
+    if (e.target.matches('.participant-ic, #mahramIC')) {
+      let value = e.target.value.toUpperCase();
+      value = value.replace(/[^0-9A-Z]/g, '');
+      e.target.value = value;
+    }
+  });
+}
+
+function setupFileListeners() {
+  document.querySelectorAll('.passenger-doc').forEach(input => {
+    if (input.hasAttribute('data-listener-set')) return;
+
+    input.setAttribute('data-listener-set', 'true');
+
+    input.addEventListener('change', function(e) {
+      const passenger = this.getAttribute('data-passenger');
+      const docType = this.getAttribute('data-doc-type');
+
+      // Map doc-type to correct ID suffix
+      const idSuffixMap = {
+        'passport': 'PassportFileName',
+        'vaccine': 'VaccineFileName',
+        'visa': 'VisaPhotosFileName',
+        'travel_passport': 'TravelPassportFileName',
+        'travel_vaccine': 'TravelVaccineFileName',
+        'travel_photos': 'TravelPhotosFileName'
+      };
+
+      const fileNameId = `passenger${passenger}${idSuffixMap[docType] || docType + 'FileName'}`;
+      const fileNameDisplay = document.getElementById(fileNameId);
+
+      if (!fileNameDisplay) {
+        // Create fileName display if it doesn't exist
+        const newFileNameDisplay = document.createElement('div');
+        newFileNameDisplay.className = 'file-name';
+        newFileNameDisplay.id = fileNameId;
+        this.parentNode.appendChild(newFileNameDisplay);
+      }
+
+      const displayElement = fileNameDisplay || this.parentNode.querySelector(`#${fileNameId}`);
+
+      if (this.files.length > 0) {
+        const fileName = this.files.length === 1 ?
+          this.files[0].name :
+          `${this.files.length} fail dipilih`;
+        displayElement.textContent = fileName;
+        displayElement.classList.add('show');
+
+        // Clear any previous error
+        const errorId = fileNameId.replace('FileName', 'Error');
+        const errorElement = document.getElementById(errorId);
+        if (errorElement) {
+          errorElement.classList.remove('show');
+        }
+      } else {
+        displayElement.textContent = 'No file chosen';
+        displayElement.classList.remove('show');
+      }
+    });
+  });
+}
+
+function validateForm() {
+  let isValid = true;
+  
+  // Clear all errors
+  document.querySelectorAll('.error-message').forEach(el => {
+    el.classList.remove('show');
+  });
+  
+  // Reset border colors
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.style.borderColor = '#ccc';
+  });
+  
+  // Validate all participants
+  for (let i = 0; i < totalParticipants; i++) {
+    const section = document.querySelector(`.participant-section[data-index="${i}"]`);
+    if (!section) continue;
+    
+    // Get participant elements
+    const titleSelect = section.querySelector('.participant-title');
+    const nameInput = section.querySelector('.participant-name');
+    const icInput = section.querySelector('.participant-ic');
+    const dobInput = section.querySelector('.participant-dob');
+    
+    // Validate basic info only
+    if (!titleSelect || !titleSelect.value) {
+      markInvalid(titleSelect, `Penumpang ${i + 1}: Sila pilih gelaran`);
+      isValid = false;
+    }
+    
+    if (!nameInput || !nameInput.value.trim()) {
+      markInvalid(nameInput, `Penumpang ${i + 1}: Sila isi nama`);
+      isValid = false;
+    }
+    
+    if (!icInput || !icInput.value.trim()) {
+      markInvalid(icInput, `Penumpang ${i + 1}: Sila isi No. IC/Passport`);
+      isValid = false;
+    }
+    
+    if (!dobInput || !dobInput.value) {
+      markInvalid(dobInput, `Penumpang ${i + 1}: Sila pilih tarikh lahir`);
+      isValid = false;
+    }
+    
+    // Validate leader contact info (first participant only)
+    if (i === 0) {
+      const phoneInput = section.querySelector('.participant-phone');
+      const address1Input = section.querySelector('.participant-address1');
+      const postcodeInput = section.querySelector('.participant-postcode');
+      const stateSelect = section.querySelector('.participant-state');
+      
+      if (!phoneInput || !phoneInput.value.trim()) {
+        markInvalid(phoneInput, 'Ketua Jemaah: Sila isi No. Telefon');
+        isValid = false;
+      }
+      
+      if (!address1Input || !address1Input.value.trim()) {
+        markInvalid(address1Input, 'Ketua Jemaah: Sila isi Alamat Line 1');
+        isValid = false;
+      }
+      
+      if (!postcodeInput || !postcodeInput.value.trim()) {
+        markInvalid(postcodeInput, 'Ketua Jemaah: Sila isi Poskod');
+        isValid = false;
+      }
+      
+      if (!stateSelect || !stateSelect.value) {
+        markInvalid(stateSelect, 'Ketua Jemaah: Sila pilih Negeri');
+        isValid = false;
+      }
+    }
+  }
+  
+  // Validate mahram info for Umrah if female participant exists
+  if (currentCategory === 'umrah') {
+    // Check if any female participant exists
+    let hasFemaleParticipant = false;
+    for (let i = 0; i < totalParticipants; i++) {
+      const section = document.querySelector(`.participant-section[data-index="${i}"]`);
+      if (section) {
+        const titleSelect = section.querySelector('.participant-title');
+        if (titleSelect && (titleSelect.value === 'Mrs' || titleSelect.value === 'Miss' || titleSelect.value === 'Ms' || titleSelect.value === 'Hjh')) {
+          hasFemaleParticipant = true;
+          break;
+        }
+      }
+    }
+    
+    // If female participant exists, validate mahram info
+    if (hasFemaleParticipant) {
+      const mahramFields = [
+        { id: 'mahramName', name: 'Nama Mahram' },
+        { id: 'mahramRelationship', name: 'Hubungan Mahram' },
+        { id: 'mahramIC', name: 'No. IC/Passport Mahram' },
+        { id: 'mahramPhone', name: 'No. Telefon Mahram' },
+        { id: 'mahramAddress', name: 'Alamat Mahram' },
+        { id: 'mahramEmail', name: 'Email Mahram' }
+      ];
+      
+      mahramFields.forEach(field => {
+        const element = document.getElementById(field.id);
+        if (element && !element.value.trim()) {
+          markInvalid(element, `${field.name} diperlukan untuk peserta wanita`);
+          isValid = false;
+        }
+      });
+    }
+  }
+  
+  if (!isValid) {
+    const errorElement = document.getElementById('formError');
+    if (errorElement) {
+      errorElement.textContent = 'Sila isi semua maklumat yang diperlukan';
+      errorElement.classList.add('show');
+    }
+    
+    // Scroll to first error
+    const firstError = document.querySelector('.error-message.show, [style*="border-color: #dc3545"]');
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  
+  return isValid;
+}
+
+function markInvalid(element, message) {
+  if (element) {
+    element.style.borderColor = '#dc3545';
+    // Show error in formError div
+    const errorElement = document.getElementById('formError');
+    if (errorElement && message) {
+      errorElement.textContent = message;
+      errorElement.classList.add('show');
+    }
+  }
+}
+
+function collectParticipantData() {
+  // Update participants array with current data
+  for (let i = 0; i < totalParticipants; i++) {
+    const section = document.querySelector(`.participant-section[data-index="${i}"]`);
+    if (section) {
+      participants[i] = {
+        ...participants[i],
+        index: i,
+        title: section.querySelector('.participant-title')?.value || '',
+        name: section.querySelector('.participant-name')?.value || '',
+        ic: section.querySelector('.participant-ic')?.value || '',
+        dob: section.querySelector('.participant-dob')?.value || '',
+        gender: section.querySelector('.participant-title')?.value || '',
+        isLeader: i === 0
+      };
+      
+      // Collect phone and address for leader (first participant)
+      if (i === 0) {
+        participants[i].phone = section.querySelector('.participant-phone')?.value || '';
+        participants[i].address1 = section.querySelector('.participant-address1')?.value || '';
+        participants[i].address2 = section.querySelector('.participant-address2')?.value || '';
+        participants[i].address3 = section.querySelector('.participant-address3')?.value || '';
+        participants[i].postcode = section.querySelector('.participant-postcode')?.value || '';
+        participants[i].state = section.querySelector('.participant-state')?.value || '';
+      }
+    }
+  }
+  
+  return participants;
+}
+
+function collectMahramData() {
+  if (currentCategory !== 'umrah') return null;
+  
+  return {
+    mahramName: document.getElementById('mahramName')?.value || '',
+    mahramRelationship: document.getElementById('mahramRelationship')?.value || '',
+    mahramIC: document.getElementById('mahramIC')?.value || '',
+    mahramPhone: document.getElementById('mahramPhone')?.value || '',
+    mahramAddress: document.getElementById('mahramAddress')?.value || '',
+    mahramEmail: document.getElementById('mahramEmail')?.value || ''
+  };
+}
+
+async function validateAndProceedToPayment() {
+  console.log('validateAndProceedToPayment dipanggil');
+  
+  // Langsung redirect tanpa validation
+  // Comment/uncomment baris di bawah untuk testing
+  
+  // OPTION 1: Skip validation completely (for testing)
+  proceedDirectly();
+  return;
+  
+  // OPTION 2: Use validation
+  // if (!validateForm()) {
+  //   console.log('Validation failed');
+  //   return;
+  // }
+  
+  // console.log('Validation passed, proceeding...');
+  // await proceedDirectly();
+}
+
+async function proceedDirectly() {
+  console.log('proceedDirectly called');
+  
+  // TEMPORARY BYPASS: Skip Firestore save and go directly to payment
+  // This bypasses Firebase permission issues temporarily
+  console.log('⚠️ BYPASS MODE: Skipping Firestore save');
+  collectParticipantData();
+  const mahramData = collectMahramData();
+  
+  // Generate a temporary booking reference
+  const bookingReference = 'TTR' + Date.now().toString().slice(-8);
+  const tempFirebaseId = 'temp_' + bookingReference;
+  
+  // Check if this is a transport booking
+  const isTransport = bookingData.transportId || bookingData.vehicle;
+  
+  const bookingDataForStorage = {
+    userId: window.currentUser?.uid || 'temp-user',
+    userEmail: window.currentUser?.email || 'temp@email.com',
+    bookingType: isTransport ? 'transport' : 'package',
+    // Transport-specific fields
+    ...(isTransport && {
+      transportId: bookingData.transportId || '',
+      transportDestination: bookingData.destination || 'Transport Service',
+      pickupLocation: bookingData.pickup || '',
+      vehicleType: bookingData.vehicle || '',
+      seats: parseInt(bookingData.seats) || 1,
+      transportPrice: parseFloat(bookingData.price) || 0,
+      transportBookingType: bookingData.bookingType || 'vehicle',
+      // Per-person pricing details
+      dewasaCount: parseInt(bookingData.dewasa) || 0,
+      kanakCount: parseInt(bookingData.kanak) || 0,
+      bayiCount: parseInt(bookingData.bayi) || 0,
+      dewasaPrice: parseFloat(bookingData.dewasaPrice) || 0,
+      kanakPrice: parseFloat(bookingData.kanakPrice) || 0,
+      bayiPrice: parseFloat(bookingData.bayiPrice) || 0,
+    }),
+    // Package-specific fields
+    ...(!isTransport && {
+      packageName: bookingData.packageName || '',
+      packageId: bookingData.packageId || '',
+      category: currentCategory || bookingData.category || '',
+      dates: bookingData.dates || '',
+      days: bookingData.days || '',
+      airline: bookingData.airline || '',
+      hotelMakkah: bookingData.hotelMakkah || '',
+      hotelMadinah: bookingData.hotelMadinah || '',
+      pricePerPerson: parseFloat(bookingData.pricePerPerson) || 0,
+      totalPackageCost: parseFloat(bookingData.totalPackageCost) || 0,
+      totalPersons: parseInt(bookingData.totalPersons) || totalParticipants,
+    }),
+    participants: participants,
+    totalParticipants: totalParticipants,
+    mahramName: mahramData?.mahramName || '',
+    mahramRelationship: mahramData?.mahramRelationship || '',
+    mahramIC: mahramData?.mahramIC || '',
+    mahramPhone: mahramData?.mahramPhone || '',
+    mahramAddress: mahramData?.mahramAddress || '',
+    mahramEmail: mahramData?.mahramEmail || '',
+    depositAmount: totalParticipants * 300,
+    bookingReference: bookingReference,
+    firebaseId: tempFirebaseId,
+    bookingDate: new Date().toISOString(),
+    bookingStatus: 'pending_payment',
+    paymentStatus: 'pending',
+    leaderTitle: participants[0]?.title || '',
+    leaderName: participants[0]?.name || '',
+    leaderIC: participants[0]?.ic || '',
+    leaderDOB: participants[0]?.dob || '',
+    leaderGender: participants[0]?.gender || '',
+    leaderPhone: participants[0]?.phone || '',
+    leaderAddress1: participants[0]?.address1 || '',
+    leaderAddress2: participants[0]?.address2 || '',
+    leaderAddress3: participants[0]?.address3 || '',
+    leaderPostcode: participants[0]?.postcode || '',
+    leaderState: participants[0]?.state || ''
+  };
+  
+  sessionStorage.setItem('bookingData', JSON.stringify(bookingDataForStorage));
+  localStorage.setItem('bookingData', JSON.stringify(bookingDataForStorage));
+  console.log('Data saved to localStorage with tempId:', tempFirebaseId);
+  console.log('Redirecting to payment page...');
+  window.location.href = 'booking-payment.html';
+  return;
+  
+  // Show loading
+  const loading = document.createElement('div');
+  loading.innerHTML = '⏳ Menyemak dan menyimpan data...';
+  loading.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.9); display:flex; justify-content:center; align-items:center; z-index:1000; font-size:18px;';
+  document.body.appendChild(loading);
+
+  try {
+    // Check if user is authenticated
+    if (!window.currentUser) {
+      alert('❌ Sila login dahulu sebelum membuat tempahan.');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    const userId = window.currentUser.uid;
+    const userEmail = window.currentUser.email;
+    
+    console.log('User authenticated:', userEmail, 'UID:', userId);
+    
+    // Collect all data
+    collectParticipantData();
+    const mahramData = collectMahramData();
+    
+    console.log('Participants:', participants);
+    console.log('Mahram data:', mahramData);
+    console.log('Original booking data:', bookingData);
+
+    // Calculate deposit
+    const depositAmount = totalParticipants * 300;
+    
+    // Generate booking reference
+    const bookingReference = 'TTR' + Date.now().toString().slice(-8);
+
+    // Prepare booking data
+    const bookingDataForStorage = {
+      // User info
+      userId: userId,
+      userEmail: userEmail,
+      
+      // Package details from URL params
+      packageName: bookingData.packageName || '',
+      packageId: bookingData.packageId || '',
+      category: currentCategory || bookingData.category || '',
+      dates: bookingData.dates || '',
+      days: bookingData.days || '',
+      airline: bookingData.airline || '',
+      hotelMakkah: bookingData.hotelMakkah || '',
+      hotelMadinah: bookingData.hotelMadinah || '',
+      accommodation: bookingData.accommodation || '',
+      pricePerPerson: parseFloat(bookingData.pricePerPerson) || 0,
+      totalPackageCost: parseFloat(bookingData.totalPackageCost) || 0,
+      totalPersons: parseInt(bookingData.totalPersons) || totalParticipants,
+      
+      // Participants data (includes uploadedDocuments)
+      participants: participants,
+      totalParticipants: totalParticipants,
+
+      // Mahram data (if applicable)
+      mahramName: mahramData?.mahramName || '',
+      mahramRelationship: mahramData?.mahramRelationship || '',
+      mahramIC: mahramData?.mahramIC || '',
+      mahramPhone: mahramData?.mahramPhone || '',
+      mahramAddress: mahramData?.mahramAddress || '',
+      mahramEmail: mahramData?.mahramEmail || '',
+
+      // Financial data
+      depositAmount: depositAmount,
+      actualTotalPersons: totalParticipants,
+
+      // Booking metadata
+      bookingReference: bookingReference,
+      bookingDate: new Date().toISOString(),
+      bookingStatus: 'pending_payment',
+      paymentStatus: 'pending',
+      paymentReceiptUrl: '',
+      
+      // Document status - check if any documents were uploaded
+      documentsStatus: participants.some(p => p.uploadedDocuments && Object.keys(p.uploadedDocuments).length > 0) ? 'partial' : 'pending'
+    };
+    
+    console.log('Data untuk Firestore:', bookingDataForStorage);
+
+    // Save to Firestore first
+    loading.innerHTML = '⏳ Menyimpan pendaftaran ke database...';
+    
+    // Use the global Firebase instances already initialized in the module script
+    if (!window.firestoreDB) {
+      throw new Error('Firebase not initialized. Please refresh the page.');
+    }
+    
+    const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js");
+    
+    // Add to Firestore using the global db instance
+    const docRef = await addDoc(collection(window.firestoreDB, "bookings"), {
+      ...bookingDataForStorage,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    
+    console.log('Booking saved with ID:', docRef.id);
+    
+    // Add firebaseId to booking data
+    bookingDataForStorage.firebaseId = docRef.id;
+    
+    // Store in sessionStorage for payment page
+    sessionStorage.setItem('bookingData', JSON.stringify(bookingDataForStorage));
+    
+    // Also store in localStorage as backup
+    localStorage.setItem('bookingData', JSON.stringify(bookingDataForStorage));
+
+    loading.innerHTML = '✅ Data berjaya disimpan! Mengalihkan ke halaman pembayaran...';
+    
+    // Redirect to payment page after short delay
+    setTimeout(() => {
+      console.log('Redirecting to booking-payment.html');
+      window.location.href = 'booking-payment.html';
+    }, 1500);
+
+  } catch (error) {
+    console.error('Error:', error);
+    
+    // Specific error handling
+    if (error.code === 'permission-denied' || error.message.includes('permission')) {
+      alert('❌ Tidak dapat menyimpan ke database.\n\n' +
+            'SEBAB: Firestore security rules belum dikonfigurasi.\n\n' +
+            'PENYELESAIAN:\n' +
+            '1. Buka Firebase Console\n' +
+            '2. Pergi ke Firestore Database → Rules\n' +
+            '3. Salin rules dari fail FIRESTORE_DATABASE_RULES.txt\n' +
+            '4. Publish rules tersebut\n\n' +
+            'Atau untuk testing, guna rules ini:\n' +
+            'allow read, write: if request.auth != null;');
+    } else {
+      alert('❌ Gagal menyimpan data. Sila cuba lagi.\n\nError: ' + error.message);
+    }
+    
+    // Remove loading on error
+    if (document.body.contains(loading)) {
+      document.body.removeChild(loading);
+    }
+  }
+}
+
+function editInformation() {
+  document.getElementById('pdfPreviewSection').style.display = 'none';
+  isPDFGenerated = false;
+}
+
+function goBack() {
+  window.history.back();
+}
+</script>
+
+<!-- FIREBASE STORAGE FOR DOCUMENT UPLOADS -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { 
+  getStorage, 
+  ref, 
+  uploadBytes, 
+  getDownloadURL 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-storage.js";
+import { 
+  getFirestore, 
+  doc, 
+  setDoc,
+  updateDoc 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const storage = getStorage(app);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// Expose db globally for use in other scripts
+window.firestoreDB = db;
+window.firebaseStorage = storage;
+window.firebaseAuth = auth;
+
+// Check if user is authenticated
+window.currentUser = null;
+onAuthStateChanged(auth, (user) => {
+  window.currentUser = user;
+  if (!user) {
+    console.warn('User not authenticated. Document uploads may fail.');
+  } else {
+    console.log('User authenticated:', user.email);
+    // Store auth info
+    sessionStorage.setItem('firebaseAuth', 'true');
+    localStorage.setItem('firebaseAuth', 'true');
+  }
+});
+
+// Upload document to Firebase Storage
+async function uploadDocumentToFirebase(file, bookingReference, passengerIndex, docType) {
+  try {
+    // Check if user is authenticated
+    if (!window.currentUser) {
+      throw new Error('Please login first to upload documents');
+    }
+    
+    // Get leader's name (first participant)
+    const leaderSection = document.querySelector(`.participant-section[data-index="0"]`);
+    const leaderNameInput = leaderSection?.querySelector('.participant-name');
+    const leaderName = leaderNameInput?.value.trim() || 'Unknown';
+    
+    // Sanitize leader name for folder path (remove special characters, keep spaces)
+    const sanitizedLeaderName = leaderName.replace(/[^a-zA-Z0-9 ]/g, '_').replace(/\s+/g, '_');
+    
+    // Create a unique filename with leader name in path
+    const timestamp = Date.now();
+    const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+    const fileName = `documents/${sanitizedLeaderName}/${bookingReference}/passenger_${passengerIndex}/${docType}_${timestamp}_${sanitizedFileName}`;
+    
+    // Create a storage reference
+    const storageRef = ref(storage, fileName);
+    
+    // Upload the file
+    const snapshot = await uploadBytes(storageRef, file);
+    
+    // Get the download URL
+    const downloadURL = await getDownloadURL(snapshot.ref);
+    
+    return {
+      url: downloadURL,
+      path: fileName,
+      uploadedAt: new Date().toISOString(),
+      fileName: file.name,
+      fileSize: file.size,
+      fileType: file.type
+    };
+  } catch (error) {
+    console.error('Error uploading document:', error);
+    throw new Error('Failed to upload document: ' + error.message);
+  }
+}
+
+// Setup document upload listeners
+document.addEventListener('DOMContentLoaded', function() {
+  // Add change listeners to all document inputs
+  document.querySelectorAll('.passenger-doc').forEach(input => {
+    input.addEventListener('change', async function(e) {
+      const passenger = this.getAttribute('data-passenger');
+      const docType = this.getAttribute('data-doc-type');
+      
+      if (!this.files || this.files.length === 0) return;
+      
+      // Get booking reference from session or generate temporary one
+      const storedData = sessionStorage.getItem('bookingData') || localStorage.getItem('bookingData');
+      let bookingReference = 'TEMP_' + Date.now().toString().slice(-8);
+      
+      if (storedData) {
+        const bookingData = JSON.parse(storedData);
+        bookingReference = bookingData.bookingReference || bookingReference;
+      }
+      
+      // Show upload progress
+      const fileNameDisplay = this.parentNode.querySelector('.file-name');
+      if (fileNameDisplay) {
+        fileNameDisplay.textContent = 'Uploading...';
+        fileNameDisplay.classList.add('show');
+      }
+      
+      try {
+        // Upload file(s) to Firebase Storage
+        const uploadPromises = [];
+        for (let i = 0; i < this.files.length; i++) {
+          const file = this.files[i];
+          
+          // Validate file size (max 5MB)
+          if (file.size > 5 * 1024 * 1024) {
+            throw new Error(`File ${file.name} exceeds 5MB limit`);
+          }
+          
+          uploadPromises.push(
+            uploadDocumentToFirebase(file, bookingReference, passenger, docType)
+          );
+        }
+        
+        const uploadResults = await Promise.all(uploadPromises);
+        
+        // Store URLs in global participants array
+        if (typeof window.participants !== 'undefined') {
+          const passengerIndex = parseInt(passenger) - 1;
+          if (window.participants[passengerIndex]) {
+            if (!window.participants[passengerIndex].uploadedDocuments) {
+              window.participants[passengerIndex].uploadedDocuments = {};
+            }
+            window.participants[passengerIndex].uploadedDocuments[docType] = uploadResults;
+          }
+        }
+        
+        // Update display
+        if (fileNameDisplay) {
+          if (uploadResults.length === 1) {
+            fileNameDisplay.textContent = `✅ ${uploadResults[0].fileName}`;
+          } else {
+            fileNameDisplay.textContent = `✅ ${uploadResults.length} files uploaded`;
+          }
+          fileNameDisplay.style.color = '#28a745';
+        }
+        
+        // Clear any error
+        const errorId = fileNameDisplay ? fileNameDisplay.id.replace('FileName', 'Error') : null;
+        if (errorId) {
+          const errorElement = document.getElementById(errorId);
+          if (errorElement) {
+            errorElement.classList.remove('show');
+          }
+        }
+        
+        console.log(`Document uploaded successfully for passenger ${passenger}, type ${docType}:`, uploadResults);
+        
+      } catch (error) {
+        console.error('Upload error:', error);
+        
+        // Show error
+        if (fileNameDisplay) {
+          fileNameDisplay.textContent = `❌ Upload failed: ${error.message}`;
+          fileNameDisplay.style.color = '#dc3545';
+        }
+        
+        alert(`Failed to upload document: ${error.message}`);
+      }
+    });
+  });
+});
+
+// Make upload function available globally
+window.uploadDocumentToFirebase = uploadDocumentToFirebase;
+
+// ========== TRANSPORT BOOKING FUNCTIONS ==========
+
+let transportReceiptFile = null;
+let transportReceiptUrl = null;
+
+// Handle transport receipt upload
+window.handleTransportReceiptUpload = async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  // Validate file size (5MB max)
+  if (file.size > 5 * 1024 * 1024) {
+    alert('File size exceeds 5MB limit');
+    event.target.value = '';
+    return;
+  }
+  
+  transportReceiptFile = file;
+  
+  // Show file name
+  const fileNameDisplay = document.getElementById('transportReceiptFileName');
+  fileNameDisplay.textContent = `Selected: ${file.name}`;
+  fileNameDisplay.classList.add('show');
+  fileNameDisplay.style.color = '#666';
+  
+  // Enable submit button
+  document.getElementById('submitTransportBtn').disabled = false;
+};
+
+// Submit transport booking with receipt
+window.submitTransportBooking = async function() {
+  if (!transportReceiptFile) {
+    alert('Please upload payment receipt');
+    return;
+  }
+  
+  // Check if user is authenticated
+  if (!window.currentUser) {
+    alert('Please login first to complete booking');
+    window.location.href = 'login.html';
+    return;
+  }
+  
+  const submitBtn = document.getElementById('submitTransportBtn');
+  const progressDiv = document.getElementById('receiptUploadProgress');
+  const progressBar = document.getElementById('receiptProgressBar');
+  const progressText = document.getElementById('receiptProgressText');
+  
+  try {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+    progressDiv.style.display = 'block';
+    
+    // Generate booking reference
+    const bookingReference = 'TTR-' + Date.now().toString().slice(-8);
+    
+    // Upload receipt to Firebase Storage
+    progressBar.style.width = '30%';
+    progressText.textContent = 'Uploading receipt...';
+    
+    const timestamp = Date.now();
+    const fileName = `transport_receipts/${window.currentUser.uid}/${bookingReference}_${timestamp}_${transportReceiptFile.name}`;
+    const storageRef = ref(storage, fileName);
+    
+    await uploadBytes(storageRef, transportReceiptFile);
+    transportReceiptUrl = await getDownloadURL(storageRef);
+    
+    progressBar.style.width = '60%';
+    progressText.textContent = 'Saving booking...';
+    
+    // Prepare booking data
+    const isPerPerson = bookingData.bookingType === 'per-person';
+    
+    const bookingDataToSave = {
+      bookingReference: bookingReference,
+      userId: window.currentUser.uid,
+      userEmail: window.currentUser.email,
+      userName: window.currentUser.displayName || window.currentUser.email,
+      bookingType: 'transport',
+      transportId: bookingData.transportId || '',
+      transportDestination: bookingData.destination || 'Transport Service',
+      pickupLocation: bookingData.pickup || '',
+      transportPrice: parseFloat(bookingData.price) || 0,
+      seats: parseInt(bookingData.seats) || 1,
+      transportBookingType: isPerPerson ? 'per-person' : 'vehicle',
+      receiptUrl: transportReceiptUrl,
+      receiptFileName: transportReceiptFile.name,
+      bookingStatus: 'pending',
+      paymentStatus: 'pending_verification',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      bookingDate: new Date().toISOString()
+    };
+    
+    // Add per-person or vehicle-specific details
+    if (isPerPerson) {
+      bookingDataToSave.dewasaCount = parseInt(bookingData.dewasa) || 0;
+      bookingDataToSave.kanakCount = parseInt(bookingData.kanak) || 0;
+      bookingDataToSave.bayiCount = parseInt(bookingData.bayi) || 0;
+      bookingDataToSave.dewasaPrice = parseFloat(bookingData.dewasaPrice) || 0;
+      bookingDataToSave.kanakPrice = parseFloat(bookingData.kanakPrice) || 0;
+      bookingDataToSave.bayiPrice = parseFloat(bookingData.bayiPrice) || 0;
+    } else {
+      bookingDataToSave.vehicleType = bookingData.vehicle || 'Standard';
+    }
+    
+    // Save to Firestore
+    const bookingDocRef = doc(db, 'bookings', bookingReference);
+    await setDoc(bookingDocRef, bookingDataToSave);
+    
+    progressBar.style.width = '100%';
+    progressText.textContent = 'Complete!';
+    
+    // Show success message
+    setTimeout(() => {
+      alert('✅ Booking successful! Your reservation has been submitted and is pending verification.\n\nBooking Reference: ' + bookingReference);
+      window.location.href = 'bookings.html';
+    }, 500);
+    
+  } catch (error) {
+    console.error('Error submitting booking:', error);
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Complete Reservation';
+    progressDiv.style.display = 'none';
+    
+    let errorMsg = 'Failed to complete booking. ';
+    if (error.code === 'permission-denied') {
+      errorMsg += 'Please ensure you are logged in.';
+    } else {
+      errorMsg += error.message;
+    }
+    alert('❌ ' + errorMsg);
+  }
+};
+
+</script>
+
+</body>
+</html>

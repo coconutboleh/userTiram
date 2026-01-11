@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packages | Tiram Travel</title>
+
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6f9;
+}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  background:var(--bg);
+}
+
+/* HEADER */
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.back{
+  color:#fff;
+  text-decoration:none;
+}
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.title{
+  font-weight:700;
+}
+.user-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.user-greeting{
+  color:#fff;
+  font-size:14px;
+  display:none;
+}
+.user-greeting.show{
+  display:block;
+}
+.auth-links{
+  display:flex;
+  gap:10px;
+  font-size:14px;
+}
+.auth-links a{
+  color:#fff;
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,0.3);
+  transition:all 0.3s;
+}
+.auth-links a:hover{
+  background:rgba(255,255,255,0.1);
+}
+.profile-icon{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--secondary);
+  color:var(--primary);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+}
+.profile-icon.show{
+  display:flex;
+}
+.cart-icon{
+  position:relative;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  padding:6px;
+  border-radius:50%;
+  transition:all 0.3s;
+  text-decoration:none;
+}
+.cart-icon:hover{
+  background:rgba(255,255,255,0.1);
+}
+.cart-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  background:#dc3545;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  min-width:16px;
+  height:16px;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:0 3px;
+}
+
+/* CONTENT */
+.container{
+  padding:20px;
+}
+.section{
+  margin-bottom:28px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+@media(max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr;}
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+}
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+.info{
+  padding:14px;
+}
+.info h4{
+  margin:6px 0;
+  font-size:15px;
+}
+.location{
+  font-size:13px;
+  color:#6b7280;
+  margin-bottom:8px;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+}
+.price{
+  font-weight:600;
+}
+.rate{
+  font-size:14px;
+}
+
+.empty{
+  color:#6b7280;
+}
+.btn-cart{
+  width:100%;
+  padding:10px;
+  background:var(--secondary);
+  color:var(--primary);
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.3s;
+  margin-top:8px;
+}
+.btn-cart:hover{
+  background:#b8942e;
+  transform:translateY(-2px);
+}
+.btn-cart:disabled{
+  background:#ccc;
+  cursor:not-allowed;
+  transform:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <a class="back" href="home.html"><i class="fa fa-arrow-left"></i></a>
+    <div class="title">Packages</div>
+  </div>
+  
+  <div class="user-profile">
+    <a href="cart.html" class="cart-icon" id="cartIcon">
+      <i class="fa fa-shopping-cart"></i>
+      <div class="cart-badge" id="cartBadge"></div>
+    </a>
+    <div class="user-greeting" id="userGreeting"></div>
+    <div class="auth-links" id="authLinks">
+      <a href="login.html"><i class="fa fa-sign-in-alt"></i></a>
+      <a href="signup.html"><i class="fa fa-user-plus"></i></a>
+    </div>
+    <div class="profile-icon" id="profileIcon" onclick="window.location.href='profile.html'">
+      <span id="userInitial"></span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <strong>Umrah Packages</strong>
+    <div id="umrahList" class="grid">
+      <div class="empty">Loading...</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <strong>Travel Packages</strong>
+    <div id="travelList" class="grid">
+      <div class="empty">Loading...</div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, getDoc }
+  from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// Check auth state
+onAuthStateChanged(auth, async (user) => {
+  const userGreeting = document.getElementById('userGreeting');
+  const authLinks = document.getElementById('authLinks');
+  const profileIcon = document.getElementById('profileIcon');
+  const userInitial = document.getElementById('userInitial');
+  
+  if (user) {
+    const userName = user.displayName || user.email.split('@')[0];
+    userGreeting.textContent = `Hi, ${userName.split(' ')[0]}`;
+    userGreeting.classList.add('show');
+    authLinks.style.display = 'none';
+    profileIcon.classList.add('show');
+    userInitial.textContent = userName.charAt(0).toUpperCase();
+  } else {
+    userGreeting.classList.remove('show');
+    authLinks.style.display = 'flex';
+    profileIcon.classList.remove('show');
+    
+    // Clear cart when logged out
+    if(window.cart){
+      localStorage.removeItem('tiramCart');
+      window.cart.cart = { package: null, transports: [] };
+      window.cart.updateCartCount();
+    }
+  }
+});
+
+async function loadPackages(){
+  const snap = await getDocs(collection(db,"packages"));
+  const umrah=[], travel=[];
+
+  snap.forEach(doc=>{
+    const p = doc.data();
+    p.id = doc.id;
+
+    if((p.category||"").toLowerCase()==="umrah") umrah.push(p);
+    if((p.category||"").toLowerCase()==="travel") travel.push(p);
+  });
+
+  render("umrahList", umrah);
+  render("travelList", travel);
+}
+
+function render(elId, items){
+  const el = document.getElementById(elId);
+
+  if(!items.length){
+    el.innerHTML = '<div class="empty">No packages</div>';
+    return;
+  }
+
+  el.innerHTML = items.map(p=>`
+    <div class="card" data-id="${p.id}">
+      <img src="${p.imageUrl || 'assets/packageumrah1.png'}">
+      <div class="info">
+        <h4>${p.name}</h4>
+        <div class="location">📍 ${p.location}</div>
+        <div class="row">
+          <div class="price">${p.price}</div>
+          <div class="rate">⭐ ${p.rating}</div>
+        </div>
+        <button class="btn-cart" onclick="event.stopPropagation();addPackageToCart('${p.id}')">
+          <i class="fa fa-cart-plus"></i> Add to Cart
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  el.querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      window.location.href =
+        "package-detail.html?id=" + card.dataset.id;
+    });
+  });
+}
+
+loadPackages();
+
+// Add package to cart
+window.addPackageToCart = async function(packageId){
+  if(!window.cart){
+    console.error("Cart not initialized");
+    return;
+  }
+  
+  // Check if cart already has a package
+  if(window.cart.hasPackage()){
+    const existing = window.cart.cart.package;
+    if(confirm(`Cart already has ${existing.name}. Replace it?`)){
+      // Get package details from Firebase
+      const packageRef = doc(db, "packages", packageId);
+      const packageSnap = await getDoc(packageRef);
+      
+      if(packageSnap.exists()){
+        const packageData = packageSnap.data();
+        const packageToAdd = {
+          id: packageId,
+          name: packageData.name,
+          price: packageData.price,
+          imageUrl: packageData.imageUrl,
+          type: packageData.type
+        };
+        
+        window.cart.addPackage(packageToAdd);
+        alert("Package replaced in cart!");
+      }
+    }
+  } else {
+    // Get package details from Firebase
+    const packageRef = doc(db, "packages", packageId);
+    const packageSnap = await getDoc(packageRef);
+    
+    if(packageSnap.exists()){
+      const packageData = packageSnap.data();
+      const packageToAdd = {
+        id: packageId,
+        name: packageData.name,
+        price: packageData.price,
+        imageUrl: packageData.imageUrl,
+        type: packageData.type
+      };
+      
+      window.cart.addPackage(packageToAdd);
+      alert("Package added to cart!");
+    }
+  }
+};
+
+</script>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login | Tiram Travel</title>
+
+<style>
+:root {
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6f9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0b1d3a 0%, #1e3a5f 50%, #0b1d3a 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 450px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 45px 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo img {
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+h2 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 35px;
+  font-weight: 400;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(201, 162, 77, 0.1);
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(11, 29, 58, 0.3);
+}
+
+button:hover {
+  background: #0a1628;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 29, 58, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.link {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.link a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.link a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 35px 25px;
+  }
+  
+  h2 {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="assets/logo.png" alt="Tiram Travel">
+    </div>
+
+    <h2>Welcome Back</h2>
+    <div class="subtitle">Login to continue your journey</div>
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Email" required>
+    </div>
+    
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Password" required>
+    </div>
+
+    <button id="loginBtn">Login</button>
+
+    <div class="link">
+      New customer? <a href="signup.html">Create account</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- FIREBASE LOGIN -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Set persistence to LOCAL (keeps user logged in)
+setPersistence(auth, browserLocalPersistence).catch((error) => {
+  console.error("Error setting persistence:", error);
+});
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password");
+    return;
+  }
+
+  try {
+    // Sign in the user
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+    
+    // Update last login in Firestore
+    const userRef = doc(db, "users", user.uid);
+    const userDoc = await getDoc(userRef);
+    
+    if (userDoc.exists()) {
+      // Update existing user
+      const updateData = {
+        lastLogin: serverTimestamp(),
+        email: user.email
+      };
+      
+      // Add name if missing and displayName exists
+      if (!userDoc.data().name && user.displayName) {
+        updateData.name = user.displayName;
+      }
+      
+      await updateDoc(userRef, updateData);
+    } else {
+      // Create user document if it doesn't exist
+      await setDoc(userRef, {
+        name: user.displayName || user.email.split('@')[0],
+        email: user.email,
+        role: "customer",
+        createdAt: serverTimestamp(),
+        lastLogin: serverTimestamp()
+      });
+    }
+    
+    // Show success message
+    alert("Login successful!");
+    
+    // Redirect to home
+    window.location.href = "home.html";
+  } catch (error) {
+    console.error("Login error:", error);
+    
+    // Show user-friendly error messages
+    let errorMessage = "Login failed. Please try again.";
+    
+    if (error.code === 'auth/invalid-email') {
+      errorMessage = "Invalid email address format.";
+    } else if (error.code === 'auth/user-disabled') {
+      errorMessage = "This account has been disabled.";
+    } else if (error.code === 'auth/user-not-found') {
+      errorMessage = "No account found with this email.";
+    } else if (error.code === 'auth/wrong-password') {
+      errorMessage = "Incorrect password.";
+    } else if (error.code === 'auth/invalid-credential') {
+      errorMessage = "Invalid email or password.";
+    }
+    
+    alert(errorMessage);
+  }
+});
+</script>
+
+</body>
+</html>

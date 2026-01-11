@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Berjaya | Tiram Travel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:16px;
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+}
+.container{
+  max-width:700px;
+  margin:40px auto;
+  padding:16px;
+}
+.success-card{
+  background:var(--card);
+  border-radius:12px;
+  padding:40px 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  text-align:center;
+}
+.success-icon{
+  width:80px;
+  height:80px;
+  background:#28a745;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+  animation:scaleIn 0.5s ease;
+}
+@keyframes scaleIn{
+  from{
+    transform:scale(0);
+  }
+  to{
+    transform:scale(1);
+  }
+}
+.success-icon i{
+  font-size:40px;
+  color:#fff;
+}
+.success-card h2{
+  color:var(--primary);
+  margin:20px 0 10px;
+  font-size:26px;
+}
+.success-card p{
+  color:#666;
+  font-size:16px;
+  margin-bottom:25px;
+}
+.booking-ref{
+  background:#f9f9f9;
+  padding:15px;
+  border-radius:8px;
+  border:2px dashed var(--secondary);
+  margin:20px 0;
+  font-size:20px;
+  font-weight:600;
+  color:var(--primary);
+}
+.status-badge{
+  display:inline-block;
+  background:#ffc107;
+  color:#856404;
+  padding:8px 16px;
+  border-radius:20px;
+  font-weight:500;
+  font-size:14px;
+  margin:15px 0;
+}
+.info-section{
+  background:#f9f9f9;
+  border-radius:8px;
+  padding:20px;
+  margin:25px 0;
+  text-align:left;
+}
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid #e0e0e0;
+}
+.info-row:last-child{
+  border-bottom:none;
+}
+.info-label{
+  color:#666;
+  font-weight:500;
+}
+.info-value{
+  color:var(--primary);
+  font-weight:600;
+}
+.next-steps{
+  background:#e8f5e9;
+  border-left:4px solid #28a745;
+  padding:15px 20px;
+  border-radius:6px;
+  margin:20px 0;
+  text-align:left;
+}
+.next-steps h4{
+  margin-top:0;
+  color:#2e7d32;
+}
+.next-steps ul{
+  margin:10px 0;
+  padding-left:20px;
+}
+.next-steps li{
+  margin:8px 0;
+  color:#555;
+}
+.btn{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:14px 28px;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:500;
+  cursor:pointer;
+  width:100%;
+  margin-top:10px;
+  transition:background 0.3s;
+}
+.btn:hover{
+  background:#0a172e;
+}
+.btn-secondary{
+  background:#fff;
+  color:var(--primary);
+  border:2px solid var(--primary);
+}
+.btn-secondary:hover{
+  background:#f4f6fa;
+}
+.btn i{
+  margin-right:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  Pendaftaran Berjaya
+</div>
+
+<div class="container">
+  <div class="success-card">
+    
+    <div class="success-icon">
+      <i class="fas fa-check"></i>
+    </div>
+    
+    <h2>Pendaftaran Telah Dihantar!</h2>
+    <p>Terima kasih kerana memilih Tiram Travel. Pendaftaran anda telah berjaya dihantar dan sedang menunggu semakan daripada pihak kami.</p>
+    
+    <div class="booking-ref" id="bookingRef">
+      Loading...
+    </div>
+    
+    <div class="status-badge">
+      <i class="fas fa-clock"></i> Menunggu Kelulusan
+    </div>
+    
+    <div class="info-section" id="bookingInfo">
+      <!-- Will be filled by JavaScript -->
+    </div>
+    
+    <div class="next-steps">
+      <h4><i class="fas fa-info-circle"></i> Apa Yang Seterusnya?</h4>
+      <ul>
+        <li>Pendaftaran anda sedang disemak oleh pasukan kami</li>
+        <li>Anda akan menerima pengesahan melalui email dalam masa 24-48 jam</li>
+        <li>Setelah diluluskan, anda boleh memuat turun invois di halaman "My Booking"</li>
+        <li>Untuk sebarang pertanyaan, sila hubungi 03-1234 5678</li>
+      </ul>
+    </div>
+    
+    <button class="btn" onclick="goToBookings()">
+      <i class="fas fa-list"></i> Lihat My Booking
+    </button>
+    
+    <button class="btn btn-secondary" onclick="goToHome()">
+      <i class="fas fa-home"></i> Kembali ke Laman Utama
+    </button>
+    
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, user => {
+  if(!user){
+    window.location.href = 'login.html';
+    return;
+  }
+  
+  // Get booking data from sessionStorage
+  const bookingDataStr = sessionStorage.getItem('bookingData');
+  if(!bookingDataStr){
+    // Try localStorage
+    const allBookings = JSON.parse(localStorage.getItem('allBookings') || '[]');
+    if(allBookings.length > 0){
+      // Get the latest booking
+      const latestBooking = allBookings[allBookings.length - 1];
+      displayBookingInfo(latestBooking);
+    } else {
+      document.getElementById('bookingRef').textContent = 'Tiada data pendaftaran';
+    }
+  } else {
+    const bookingData = JSON.parse(bookingDataStr);
+    displayBookingInfo(bookingData);
+  }
+});
+
+function displayBookingInfo(booking){
+  const refElement = document.getElementById('bookingRef');
+  const infoElement = document.getElementById('bookingInfo');
+  
+  refElement.textContent = booking.bookingReference || 'N/A';
+  
+  infoElement.innerHTML = `
+    <div class="info-row">
+      <span class="info-label">Nama Pakej:</span>
+      <span class="info-value">${booking.packageName || 'N/A'}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Tarikh Perjalanan:</span>
+      <span class="info-value">${booking.dates || 'N/A'}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Bilangan Penumpang:</span>
+      <span class="info-value">${booking.totalPersons || 0} orang</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Deposit:</span>
+      <span class="info-value">RM ${parseInt(booking.depositAmount || 0).toLocaleString('en-MY')}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Status:</span>
+      <span class="info-value" style="color:#ffc107;">Menunggu Kelulusan</span>
+    </div>
+  `;
+}
+
+window.goToBookings = function(){
+  window.location.href = 'bookings.html';
+};
+
+window.goToHome = function(){
+  window.location.href = 'home.html';
+};
+</script>
+
+</body>
+</html>

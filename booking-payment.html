@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembayaran Deposit | Tiram Travel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:16px;
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.back-btn{
+  position:absolute;
+  left:16px;
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:24px;
+  cursor:pointer;
+  padding:0;
+}
+.container{
+  max-width:800px;
+  margin:20px auto;
+  padding:16px;
+}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+.section-title{
+  font-size:18px;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:16px;
+  padding-bottom:8px;
+  border-bottom:2px solid #f0f3f8;
+}
+.payment-summary{
+  background:#f9fafc;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+  border-left:4px solid var(--secondary);
+}
+.payment-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid #eee;
+}
+.payment-item:last-child{
+  border-bottom:none;
+  font-weight:600;
+  font-size:18px;
+  color:var(--primary);
+}
+.btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:600;
+  background:var(--secondary);
+  color:#fff;
+  margin-top:20px;
+  cursor:pointer;
+  transition:background 0.3s;
+}
+.btn:hover{
+  background:#b89240;
+}
+.btn-secondary{
+  background:#6c757d;
+}
+.btn-secondary:hover{
+  background:#5a6268;
+}
+.btn:disabled{
+  opacity:0.5;
+  cursor:not-allowed;
+}
+.required{
+  color:#dc3545;
+}
+.bank-details{
+  background:#f0f7ff;
+  padding:16px;
+  border-radius:10px;
+  margin-top:16px;
+  border:1px solid #c9dfff;
+}
+.qr-section{
+  text-align:center;
+  padding:20px;
+  background:#f9f9f9;
+  border-radius:12px;
+  margin:20px 0;
+}
+.qr-code{
+  max-width:250px;
+  margin:0 auto 20px;
+  padding:15px;
+  background:white;
+  border-radius:10px;
+  display:inline-block;
+}
+.qr-code img{
+  width:100%;
+  height:auto;
+  border-radius:8px;
+}
+.upload-section{
+  margin-top:20px;
+  padding:20px;
+  background:#f8f9fa;
+  border-radius:10px;
+  border:2px dashed #dee2e6;
+}
+.upload-section h4{
+  margin-top:0;
+  margin-bottom:12px;
+  color:var(--primary);
+}
+.file-input-container{
+  position:relative;
+}
+.file-input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  background:#fff;
+  cursor:pointer;
+}
+.file-name{
+  font-size:13px;
+  color:#666;
+  margin-top:5px;
+  display:none;
+}
+.file-name.show{
+  display:block;
+}
+.success-message{
+  text-align:center;
+  padding:30px;
+}
+.success-message h3{
+  color:#28a745;
+  margin-bottom:15px;
+}
+.booking-reference{
+  background:#e8f5e9;
+  padding:10px;
+  border-radius:8px;
+  font-family:monospace;
+  font-size:18px;
+  margin:15px 0;
+}
+.loading-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.9);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  display:none;
+}
+.loading-overlay.show{
+  display:flex;
+}
+.error-message{
+  color:#dc3545;
+  font-size:14px;
+  margin-top:5px;
+  display:none;
+}
+.error-message.show{
+  display:block;
+}
+.bank-info{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  padding:8px;
+  background:#fff;
+  border-radius:6px;
+}
+.copy-btn{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:4px 8px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+}
+.copy-btn:hover{
+  background:#0a172e;
+}
+.payment-instructions{
+  background:#fff3cd;
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+  border-left:4px solid #ffc107;
+}
+.payment-instructions h5{
+  margin-top:0;
+  color:#856404;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div style="text-align:center;">
+    <div style="font-size:20px;margin-bottom:10px;">⏳</div>
+    <div>Menyimpan data pembayaran...</div>
+  </div>
+</div>
+
+<div class="header">
+  <button class="back-btn" onclick="goBack()">←</button>
+  <span>Pembayaran Deposit</span>
+</div>
+
+<div class="container">
+
+  <!-- BOOKING SUMMARY -->
+  <div class="card">
+    <div class="section-title">Ringkasan Pendaftaran</div>
+    <div id="bookingSummary">
+      <!-- Will be filled by JavaScript -->
+    </div>
+  </div>
+
+  <!-- PAYMENT DETAILS -->
+  <div class="card">
+    <div class="section-title">Pembayaran Deposit</div>
+    
+    <div class="payment-summary">
+      <div class="payment-item">
+        <span>Jumlah Keseluruhan Pakej:</span>
+        <span id="totalAmount">RM 0</span>
+      </div>
+      <div class="payment-item">
+        <span>Deposit (RM300 x <span id="personCount">0</span> orang):</span>
+        <span id="depositAmount">RM 0</span>
+      </div>
+      <div class="payment-item">
+        <span>Baki Perlu Dibayar:</span>
+        <span id="balanceAmount">RM 0</span>
+      </div>
+    </div>
+    
+    <!-- QR Code Payment -->
+    <div class="qr-section">
+      <h4>📱 Bayar Menggunakan QR Code</h4>
+      
+      <div class="qr-code">
+        <!-- Replace with your actual QR code image -->
+        <img src="qr.png" alt="QR Code Pembayaran" onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data='+encodeURIComponent(window.location.href);">
+      </div>
+      
+      <p><strong>Rujukan Pembayaran:</strong> <span id="paymentReference"></span></p>
+      <p><strong>Jumlah: RM <span id="paymentTotal"></span></strong></p>
+      
+      <div class="payment-instructions">
+        <h5>Cara Bayar:</h5>
+        <p>1. Scan QR code di atas menggunakan aplikasi bank anda</p>
+        <p>2. Masukkan jumlah seperti di atas</p>
+        <p>3. Simpan resit pembayaran anda</p>
+        <p>4. Muat naik resit di bawah</p>
+      </div>
+    </div>
+    
+    <!-- Receipt Upload -->
+    <div class="upload-section">
+      <h4>📤 Muat Naik Resit Pembayaran</h4>
+      
+      <div class="file-input-container">
+        <input type="file" id="paymentReceipt" accept=".pdf,.jpg,.jpeg,.png">
+        <div class="file-name" id="receiptFileName">No file chosen</div>
+      </div>
+      <div style="font-size:12px;color:#666;margin-top:4px;">(Format: PDF, JPG, PNG | Maks: 5MB)</div>
+      <div class="error-message" id="receiptError"></div>
+      
+      <button class="btn" id="submitPaymentBtn" onclick="submitPayment()">Hantar Resit Pembayaran</button>
+    </div>
+    
+    <!-- Bank Transfer Alternative -->
+    <div class="bank-details">
+      <h4>🏦 Atau Bayar Melalui Bank Transfer</h4>
+      
+      <div class="bank-info">
+        <div>
+          <strong>Bank:</strong> MAYBANK<br>
+          <strong>Akaun:</strong> 1234-5678-9012<br>
+          <strong>Nama:</strong> TIRAM TRAVEL SDN BHD
+        </div>
+        <button class="copy-btn" onclick="copyBankDetails()">Salin</button>
+      </div>
+      
+      <p style="margin-top:10px;color:#666;font-size:14px;">
+        Sila gunakan rujukan pembayaran di atas dan muat naik resit selepas pembayaran.
+      </p>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="card">
+    <button class="btn btn-secondary" onclick="generatePDF()">📄 Muat Turun PDF Pendaftaran</button>
+    <button class="btn btn-secondary" onclick="goBack()">Kembali ke Pendaftaran</button>
+  </div>
+
+</div>
+
+<script type="module">
+// Import Firebase modules
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { 
+  getFirestore, 
+  doc, 
+  updateDoc,
+  serverTimestamp 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { 
+  getStorage, 
+  ref, 
+  uploadBytes, 
+  getDownloadURL 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-storage.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const auth = getAuth(app);
+
+// Check if user is authenticated
+let currentUser = null;
+let authChecked = false;
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  authChecked = true;
+  // Temporarily disabled auth check for viewing page
+  // if (!user) {
+  //   console.warn('User not authenticated. Redirecting to login...');
+  //   setTimeout(() => {
+  //     alert('Sila login terlebih dahulu.');
+  //     window.location.href = 'login.html';
+  //   }, 500);
+  // }
+});
+
+let bookingData = {};
+let bookingId = '';
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Page loaded. Checking booking data...');
+  
+  // Get booking data from sessionStorage or localStorage
+  let storedData = sessionStorage.getItem('bookingData');
+  
+  // Try localStorage as backup
+  if (!storedData) {
+    console.log('No data in sessionStorage, checking localStorage...');
+    storedData = localStorage.getItem('bookingData');
+  }
+  
+  if (!storedData) {
+    console.error('No booking data found in sessionStorage or localStorage');
+    alert('⚠️ No booking data found. Please complete the booking form first.');
+    window.location.href = 'packages.html';
+    return;
+  }
+  
+  try {
+    bookingData = JSON.parse(storedData);
+    console.log('Booking data loaded:', bookingData);
+    
+    bookingId = bookingData.firebaseId;
+    
+    if (!bookingId) {
+      console.error('Missing firebaseId in booking data:', bookingData);
+      alert('⚠️ Invalid booking data. Please complete the booking form again.');
+      window.location.href = 'packages.html';
+      return;
+    }
+    
+    console.log('Booking ID:', bookingId);
+    displayBookingSummary();
+    setupFileListener();
+  } catch (error) {
+    console.error('Error parsing booking data:', error);
+    alert('⚠️ Error loading booking data. Please try again.');
+    window.location.href = 'packages.html';
+    return;
+  }
+});
+
+function displayBookingSummary() {
+  const summaryDiv = document.getElementById('bookingSummary');
+  const isTransport = bookingData.bookingType === 'transport';
+  
+  let summaryHTML = '';
+  let totalAmount = 0;
+  let depositAmount = 0;
+  let totalPersons = 0;
+  
+  if (isTransport) {
+    // Transport booking
+    const isPerPerson = bookingData.transportBookingType === 'per-person';
+    totalAmount = parseFloat(bookingData.transportPrice) || 0;
+    depositAmount = totalAmount; // For transport, full payment upfront
+    totalPersons = parseInt(bookingData.seats) || 1;
+    
+    let passengerDetails = '';
+    if (isPerPerson) {
+      const dewasa = parseInt(bookingData.dewasaCount) || 0;
+      const kanak = parseInt(bookingData.kanakCount) || 0;
+      const bayi = parseInt(bookingData.bayiCount) || 0;
+      const dewasaPrice = parseFloat(bookingData.dewasaPrice) || 0;
+      const kanakPrice = parseFloat(bookingData.kanakPrice) || 0;
+      const bayiPrice = parseFloat(bookingData.bayiPrice) || 0;
+      
+      passengerDetails = `
+        <div style="margin-top:10px;"><strong>Passengers:</strong></div>
+        ${dewasa > 0 ? `<div>👨 Dewasa: ${dewasa} x RM${dewasaPrice} = RM${(dewasa * dewasaPrice).toFixed(2)}</div>` : ''}
+        ${kanak > 0 ? `<div>👦 Kanak-kanak: ${kanak} x RM${kanakPrice} = RM${(kanak * kanakPrice).toFixed(2)}</div>` : ''}
+        ${bayi > 0 ? `<div>👶 Bayi: ${bayi} x RM${bayiPrice} = RM${(bayi * bayiPrice).toFixed(2)}</div>` : ''}
+      `;
+    } else {
+      passengerDetails = `
+        <div><strong>Vehicle:</strong> ${bookingData.vehicleType || '-'}</div>
+        <div><strong>Seats:</strong> ${bookingData.seats || 0} passengers</div>
+      `;
+    }
+    
+    summaryHTML = `
+      <div style="margin-bottom:12px;">
+        <strong>${bookingData.transportDestination || 'Transport Service'}</strong><br>
+        <small>📍 ${bookingData.pickupLocation || '-'}</small>
+      </div>
+      <div style="color:#666;font-size:14px;">
+        ${passengerDetails}
+        <div style="margin-top:10px;"><strong>Ketua Jemaah:</strong> ${bookingData.leaderName || bookingData.participants?.[0]?.name || '-'}</div>
+        <div><strong>Rujukan:</strong> ${bookingData.bookingReference || 'TTR' + Date.now().toString().slice(-8)}</div>
+        <div><strong>Total Passengers:</strong> ${totalPersons}</div>
+        <div><strong>Status:</strong> <span style="color:#ff9800;">Menunggu Pembayaran</span></div>
+      </div>
+    `;
+  } else {
+    // Package booking
+    totalPersons = parseInt(bookingData.totalPersons) || 0;
+    depositAmount = parseInt(bookingData.depositAmount) || 0;
+    totalAmount = parseFloat(bookingData.totalPackageCost) || 0;
+    
+    summaryHTML = `
+      <div style="margin-bottom:12px;">
+        <strong>${bookingData.packageName || 'Pakej'}</strong><br>
+        <small>${bookingData.dates || ''} • ${bookingData.days || ''}</small>
+      </div>
+      <div style="color:#666;font-size:14px;">
+        <div><strong>Ketua Jemaah:</strong> ${bookingData.leaderTitle} ${bookingData.leaderName}</div>
+        <div><strong>Rujukan:</strong> ${bookingData.bookingReference || 'TTR' + Date.now().toString().slice(-8)}</div>
+        <div><strong>Bilangan:</strong> ${totalPersons} orang</div>
+        <div><strong>Status:</strong> <span style="color:#ff9800;">Menunggu Pembayaran Deposit</span></div>
+      </div>
+    `;
+  }
+  
+  summaryDiv.innerHTML = summaryHTML;
+  
+  const balance = totalAmount - depositAmount;
+  
+  // Update payment amounts
+  document.getElementById('totalAmount').textContent = `RM ${totalAmount.toLocaleString('en-MY')}`;
+  document.getElementById('depositAmount').textContent = `RM ${depositAmount.toLocaleString('en-MY')}`;
+  document.getElementById('balanceAmount').textContent = `RM ${balance.toLocaleString('en-MY')}`;
+  document.getElementById('personCount').textContent = totalPersons;
+  
+  // Update payment reference
+  const paymentRef = bookingData.bookingReference || 'TTR' + Date.now().toString().slice(-8);
+  document.getElementById('paymentReference').textContent = paymentRef;
+  document.getElementById('paymentTotal').textContent = depositAmount.toLocaleString('en-MY');
+}
+
+function setupFileListener() {
+  const receiptInput = document.getElementById('paymentReceipt');
+  const fileNameDisplay = document.getElementById('receiptFileName');
+  
+  receiptInput.addEventListener('change', function(e) {
+    if (this.files.length > 0) {
+      fileNameDisplay.textContent = this.files[0].name;
+      fileNameDisplay.classList.add('show');
+      
+      // Clear any error
+      document.getElementById('receiptError').classList.remove('show');
+    } else {
+      fileNameDisplay.textContent = 'No file chosen';
+      fileNameDisplay.classList.remove('show');
+    }
+  });
+}
+
+function copyBankDetails() {
+  const isTransport = bookingData.bookingType === 'transport';
+  const paymentAmount = isTransport ? bookingData.transportPrice : bookingData.depositAmount;
+  
+  const bankDetails = `
+Bank: MAYBANK
+Akaun: 1234-5678-9012
+Nama: TIRAM TRAVEL SDN BHD
+Rujukan: ${bookingData.bookingReference}
+Jumlah: RM ${parseInt(paymentAmount || 0).toLocaleString('en-MY')}
+  `;
+  
+  navigator.clipboard.writeText(bankDetails).then(() => {
+    alert('Maklumat bank telah disalin!');
+  });
+}
+
+function goBack() {
+  window.location.href = 'booking-form.html';
+}
+
+// Upload receipt to Firebase Storage
+async function uploadReceiptToFirebase(file, bookingReference) {
+  try {
+    // Check if user is authenticated
+    if (!currentUser) {
+      throw new Error('Please login first to upload receipt');
+    }
+    
+    // Create a unique filename with user ID
+    const timestamp = Date.now();
+    const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+    const fileName = `receipts/${currentUser.uid}/${bookingReference}_${timestamp}_${sanitizedFileName}`;
+    
+    // Create a storage reference
+    const storageRef = ref(storage, fileName);
+    
+    // Upload the file
+    const snapshot = await uploadBytes(storageRef, file);
+    
+    // Get the download URL
+    const downloadURL = await getDownloadURL(snapshot.ref);
+    
+    return downloadURL;
+  } catch (error) {
+    console.error('Error uploading receipt:', error);
+    throw new Error('Failed to upload receipt: ' + error.message);
+  }
+}
+
+// Update booking in Firebase with payment info
+async function updateBookingPayment(paymentData) {
+  try {
+    const bookingRef = doc(db, "bookings", bookingId);
+    
+    await updateDoc(bookingRef, {
+      ...paymentData,
+      updatedAt: serverTimestamp()
+    });
+    
+    return true;
+  } catch (error) {
+    console.error("Error updating booking:", error);
+    throw error;
+  }
+}
+
+async function submitPayment() {
+  const receiptInput = document.getElementById('paymentReceipt');
+  const receiptError = document.getElementById('receiptError');
+  
+  // Validate receipt
+  if (!receiptInput.files || receiptInput.files.length === 0) {
+    receiptError.textContent = 'Sila muat naik resit pembayaran';
+    receiptError.classList.add('show');
+    return;
+  }
+  
+  // Show loading
+  const loadingOverlay = document.getElementById('loadingOverlay');
+  loadingOverlay.classList.add('show');
+  
+  try {
+    // Upload receipt to Firebase Storage
+    const receiptUrl = await uploadReceiptToFirebase(
+      receiptInput.files[0],
+      bookingData.bookingReference
+    );
+    
+    // Prepare payment data
+    const isTransport = bookingData.bookingType === 'transport';
+    const paymentAmount = isTransport ? bookingData.transportPrice : bookingData.depositAmount;
+    
+    const paymentData = {
+      paymentMethod: 'qr_code',
+      paymentDate: new Date().toISOString(),
+      paymentStatus: 'completed',
+      paymentAmount: paymentAmount,
+      paymentReceiptUrl: receiptUrl,
+      bookingStatus: 'confirmed',
+      confirmedAt: new Date().toISOString(),
+      paymentReference: bookingData.bookingReference
+    };
+    
+    // Update local booking data with payment info
+    bookingData = {
+      ...bookingData,
+      ...paymentData,
+      bookingStatus: 'pending_approval',
+      paymentStatus: 'pending_approval'
+    };
+    
+    // Save to localStorage for My Bookings page
+    let allBookings = JSON.parse(localStorage.getItem('allBookings') || '[]');
+    
+    // Check if booking already exists (by reference or temp ID)
+    const existingIndex = allBookings.findIndex(b => 
+      b.bookingReference === bookingData.bookingReference || 
+      (b.firebaseId && bookingData.firebaseId && b.firebaseId === bookingData.firebaseId)
+    );
+    
+    if(existingIndex >= 0){
+      // Update existing booking
+      allBookings[existingIndex] = bookingData;
+    } else {
+      // Add new booking
+      allBookings.push(bookingData);
+    }
+    
+    localStorage.setItem('allBookings', JSON.stringify(allBookings));
+    
+    // Save to sessionStorage for success page
+    sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+    
+    // Redirect to success page
+    window.location.href = 'booking-success.html';
+    
+  } catch (error) {
+    console.error('Payment error:', error);
+    receiptError.textContent = 'Gagal memuat naik resit. Sila cuba lagi.';
+    receiptError.classList.add('show');
+  } finally {
+    loadingOverlay.classList.remove('show');
+  }
+}
+
+// Expose functions to global scope for onclick handlers
+window.submitPayment = submitPayment;
+window.copyBankDetails = copyBankDetails;
+window.goBack = goBack;
+
+function showSuccessMessage() {
+  const container = document.querySelector('.container');
+  container.innerHTML = `
+    <div class="card">
+      <div class="success-message">
+        <h3>✅ Pembayaran Berjaya!</h3>
+        <p>Terima kasih atas pembayaran deposit anda.</p>
+        
+        <div class="booking-reference">
+          ${bookingData.bookingReference}
+        </div>
+        
+        <p>Pendaftaran anda telah disahkan dan disimpan dalam sistem.</p>
+        
+        <h4>Maklumat Pendaftaran:</h4>
+        <div style="text-align:left;background:#f9f9f9;padding:15px;border-radius:8px;margin:15px 0;">
+          <p><strong>Rujukan Firebase:</strong> ${bookingId}</p>
+          <p><strong>Nama:</strong> ${bookingData.leaderTitle} ${bookingData.leaderName}</p>
+          <p><strong>Pakej:</strong> ${bookingData.packageName}</p>
+          <p><strong>Tarikh:</strong> ${bookingData.dates}</p>
+          <p><strong>Deposit Dibayar:</strong> RM ${parseInt(bookingData.depositAmount || 0).toLocaleString('en-MY')}</p>
+          <p><strong>Kaedah Bayaran:</strong> QR Code</p>
+          <p><strong>Status:</strong> <span style="color:#28a745;">Dikonfirmasi</span></p>
+        </div>
+        
+        <h4>Seterusnya:</h4>
+        <p>1. Anda akan menerima email pengesahan dalam masa 24 jam</p>
+        <p>2. Dokumen perjalanan akan dihantar 2 minggu sebelum tarikh</p>
+        <p>3. Baki bayaran perlu diselesaikan 60 hari sebelum penerbangan</p>
+        <p>4. Hubungi 03-1234 5678 untuk pertanyaan</p>
+        
+        <button class="btn" onclick="generatePDF()" style="margin-top:20px;">
+          🖨 Muat Turun PDF Pengesahan
+        </button>
+        <button class="btn btn-secondary" onclick="goToHome()" style="margin-top:10px;">
+          🏠 Kembali ke Laman Utama
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function generatePDF() {
+  // Create PDF content
+  const pdfContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Pengesahan Pendaftaran - ${bookingData.bookingReference}</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #0b1d3a; padding-bottom: 20px; }
+        .logo { font-size: 24px; font-weight: bold; color: #0b1d3a; margin-bottom: 10px; }
+        .section { margin-bottom: 25px; }
+        .section-title { font-weight: bold; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 10px; color: #0b1d3a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        td, th { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f5f5f5; font-weight: 600; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #666; text-align: center; }
+        .status-confirmed { color: #28a745; font-weight: bold; }
+        .status-pending { color: #ff9800; font-weight: bold; }
+        .qr-code { text-align: center; margin: 20px 0; }
+        .qr-code img { max-width: 150px; }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <div class="logo">TIRAM TRAVEL SDN BHD</div>
+        <h2>Pengesahan Pendaftaran</h2>
+        <div><strong>Rujukan:</strong> ${bookingData.bookingReference}</div>
+        <div><strong>Tarikh Pendaftaran:</strong> ${new Date(bookingData.bookingDate || new Date()).toLocaleDateString('ms-MY')}</div>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">Maklumat Pakej</div>
+        <table>
+          <tr><th width="30%">Nama Pakej</th><td>${bookingData.packageName}</td></tr>
+          <tr><th>Tarikh</th><td>${bookingData.dates}</td></tr>
+          <tr><th>Tempoh</th><td>${bookingData.days}</td></tr>
+          <tr><th>Kategori</th><td>${bookingData.category === 'umrah' ? 'UMRAH' : 'TRAVEL'}</td></tr>
+          <tr><th>Airline</th><td>${bookingData.airline || 'Akan dimaklumkan'}</td></tr>
+        </table>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">Maklumat Ketua Jemaah</div>
+        <table>
+          <tr><th width="30%">Nama</th><td>${bookingData.leaderTitle} ${bookingData.leaderName}</td></tr>
+          <tr><th>No. IC/Passport</th><td>${bookingData.leaderIC}</td></tr>
+          <tr><th>Tarikh Lahir</th><td>${new Date(bookingData.leaderDOB).toLocaleDateString('ms-MY')}</td></tr>
+          <tr><th>No. Telefon</th><td>${bookingData.leaderPhone}</td></tr>
+          <tr><th>Email</th><td>${bookingData.leaderEmail}</td></tr>
+          <tr><th>Alamat</th><td>${bookingData.leaderAddress}</td></tr>
+        </table>
+      </div>
+      
+      ${bookingData.mahramName ? `
+      <div class="section">
+        <div class="section-title">Maklumat Mahram</div>
+        <table>
+          <tr><th width="30%">Nama Mahram</th><td>${bookingData.mahramName}</td></tr>
+          <tr><th>Hubungan</th><td>${bookingData.mahramRelationship}</td></tr>
+          <tr><th>No. IC/Passport</th><td>${bookingData.mahramIC}</td></tr>
+          <tr><th>No. Telefon</th><td>${bookingData.mahramPhone}</td></tr>
+        </table>
+      </div>
+      ` : ''}
+      
+      <div class="section">
+        <div class="section-title">Maklumat Kewangan</div>
+        <table>
+          <tr><th width="30%">Bilangan Penumpang</th><td>${bookingData.totalPersons} orang</td></tr>
+          <tr><th>Harga Seorang</th><td>RM ${parseFloat(bookingData.pricePerPerson || 0).toLocaleString('en-MY')}</td></tr>
+          <tr><th>Jumlah Pakej</th><td>RM ${parseFloat(bookingData.totalPackageCost || 0).toLocaleString('en-MY')}</td></tr>
+          <tr><th>Deposit (RM300 x ${bookingData.totalPersons})</th><td>RM ${parseInt(bookingData.depositAmount || 0).toLocaleString('en-MY')}</td></tr>
+          <tr><th>Baki Perlu Dibayar</th><td>RM ${(parseFloat(bookingData.totalPackageCost || 0) - parseInt(bookingData.depositAmount || 0)).toLocaleString('en-MY')}</td></tr>
+        </table>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">Status Pembayaran</div>
+        <table>
+          <tr><th width="30%">Status</th><td class="status-${bookingData.bookingStatus || 'pending'}">${bookingData.bookingStatus === 'confirmed' ? 'Dikonfirmasi' : 'Menunggu Pembayaran'}</td></tr>
+          <tr><th>Kaedah Bayaran</th><td>${bookingData.paymentMethod || 'QR Code'}</td></tr>
+          <tr><th>Tarikh Bayaran</th><td>${bookingData.paymentDate ? new Date(bookingData.paymentDate).toLocaleDateString('ms-MY') : 'Belum dibayar'}</td></tr>
+          <tr><th>Rujukan Pembayaran</th><td>${bookingData.bookingReference}</td></tr>
+        </table>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">Maklumat Dokumen</div>
+        <table>
+          <tr><th width="30%">Status Dokumen</th><td>${bookingData.documentsStatus === 'uploaded' ? '✅ Telah Dimuat Naik' : '⏳ Menunggu Muat Naik'}</td></tr>
+          <tr><th>Jenis Dokumen</th><td>${bookingData.category === 'umrah' ? 'Passport, Sijil Vaksin, Gambar Visa' : 'Passport/IC'}</td></tr>
+        </table>
+      </div>
+      
+      <div class="footer">
+        <p><strong>Maklumat Penting:</strong></p>
+        <p>• Baki bayaran perlu diselesaikan 60 hari sebelum tarikh penerbangan</p>
+        <p>• Dokumen lengkap perlu diserahkan 90 hari sebelum tarikh penerbangan</p>
+        <p>• Hubungi kami untuk sebarang pertanyaan atau perubahan</p>
+        <p>&nbsp;</p>
+        <p>📞 03-1234 5678 | 📧 info@tiramtravel.com</p>
+        <p>🏢 Tiram Travel Sdn Bhd, Kuala Lumpur</p>
+        <p>&nbsp;</p>
+        <p><em>Dicetak pada: ${new Date().toLocaleString('ms-MY')}</em></p>
+        <p><em>ID Firebase: ${bookingId}</em></p>
+      </div>
+    </body>
+    </html>
+  `;
+  
+  // Open print dialog
+  const printWindow = window.open('', '_blank');
+  printWindow.document.write(pdfContent);
+  printWindow.document.close();
+  
+  // Give time for content to load
+  setTimeout(() => {
+    printWindow.print();
+    printWindow.onafterprint = function() {
+      printWindow.close();
+    };
+  }, 500);
+}
+
+function goToHome() {
+  window.location.href = 'home.html';
+}
+</script>
+
+</body>
+</html>

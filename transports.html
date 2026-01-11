@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport Services | Tiram Travel</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6f9;
+}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  background:var(--bg);
+}
+
+/* HEADER */
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.back{
+  color:#fff;
+  text-decoration:none;
+}
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.cart-icon{
+  position:relative;
+  color:#fff;
+  font-size:20px;
+  text-decoration:none;
+}
+.cart-badge{
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  background:#dc3545;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  min-width:18px;
+  height:18px;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.cart-badge.show{
+  display:flex;
+}
+
+.container{
+  max-width:1200px;
+  margin:20px auto;
+  padding:16px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  transition:transform 0.3s, box-shadow 0.3s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 4px 16px rgba(0,0,0,0.15);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card-body{
+  padding:16px;
+}
+
+.card-title{
+  font-size:18px;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+
+.card-info{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#666;
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+.card-info i{
+  color:var(--secondary);
+}
+
+.card-price{
+  font-size:20px;
+  font-weight:700;
+  color:var(--primary);
+  margin-top:12px;
+}
+
+.card-price small{
+  font-size:14px;
+  font-weight:400;
+  color:#666;
+}
+
+.btn-book{
+  width:100%;
+  padding:12px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:12px;
+  transition:background 0.3s;
+}
+
+.btn-book:hover{
+  background:#0a172e;
+}
+
+.empty{
+  text-align:center;
+  padding:60px 20px;
+  color:#666;
+}
+
+.loading{
+  text-align:center;
+  padding:60px 20px;
+  color:#666;
+}
+
+.page-title{
+  font-size:28px;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+
+.page-subtitle{
+  color:#666;
+  font-size:16px;
+  margin-bottom:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <a href="home.html" class="back">
+      <i class="fa fa-arrow-left"></i>
+    </a>
+    <h3>Transport Services</h3>
+  </div>
+  <a href="cart.html" class="cart-icon" id="cartIcon">
+    <i class="fa fa-shopping-cart"></i>
+    <div class="cart-badge" id="cartBadge"></div>
+  </a>
+</div>
+
+<div class="container">
+  <h1 class="page-title">Transport Services</h1>
+  <p class="page-subtitle">Book comfortable transportation for your journey</p>
+
+  <div class="loading" id="loading">
+    <i class="fas fa-spinner fa-spin" style="font-size:40px;color:var(--secondary);"></i>
+    <p>Loading transport services...</p>
+  </div>
+
+  <div class="grid" id="transportGrid"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// Check auth state
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    // Not required to login to view, but needed to book
+  }
+});
+
+async function loadTransports(){
+  const grid = document.getElementById("transportGrid");
+  const loading = document.getElementById("loading");
+
+  try {
+    const snap = await getDocs(collection(db, "transport_services"));
+
+    loading.style.display = 'none';
+
+    if (snap.empty) {
+      grid.innerHTML = `
+        <div class="empty">
+          <i class="fas fa-bus" style="font-size:60px;color:#ccc;margin-bottom:20px;"></i>
+          <p>No transport services available at the moment.</p>
+          <p>Please check back later or contact us for assistance.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = snap.docs.map(doc => {
+      const t = doc.data();
+      
+      // Check which pricing model this service uses
+      let pricingHTML = '';
+      let fromPrice = 'Contact us';
+      let priceUnit = '';
+      
+      if (t.price && (t.price.dewasa || t.price['kanak-kanak'] || t.price.bayi)) {
+        // Per-person pricing model (Kereta Api Laju style)
+        pricingHTML = `
+          <div class="card-info">
+            <i class="fas fa-user"></i>
+            <span>👨 Dewasa: ${t.price.dewasa || '-'}</span>
+          </div>
+          <div class="card-info">
+            <i class="fas fa-child"></i>
+            <span>👦 Kanak-kanak: ${t.price['kanak-kanak'] || '-'}</span>
+          </div>
+          <div class="card-info">
+            <i class="fas fa-baby"></i>
+            <span>👶 Bayi: ${t.price.bayi || '-'}</span>
+          </div>
+        `;
+        fromPrice = t.price.dewasa || 'Contact us';
+        priceUnit = '/person';
+      } else if (t.pickupDistricts && t.pickupDistricts.length > 0) {
+        // Location-based pricing model (Senai Airport style)
+        const sortedDistricts = [...t.pickupDistricts].sort((a, b) => (a.price || 0) - (b.price || 0));
+        pricingHTML = sortedDistricts.slice(0, 3).map(district => `
+          <div class="card-info">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>${district.name}: RM${district.price}</span>
+          </div>
+        `).join('');
+        fromPrice = `RM${sortedDistricts[0].price}`;
+        priceUnit = '/trip';
+      } else {
+        pricingHTML = `
+          <div class="card-info">
+            <i class="fas fa-info-circle"></i>
+            <span>Contact us for pricing details</span>
+          </div>
+        `;
+      }
+      
+      return `
+        <div class="card" onclick="window.location.href='transport-booking.html?id=${doc.id}'">
+          <img src="${t.imageUrl || 'assets/transport-default.jpg'}" alt="${t.destination || 'Transport'}" 
+               onerror="this.src='assets/transport-default.jpg'">
+          <div class="card-body">
+            <div class="card-title">${t.destination || 'Transport Service'}</div>
+            ${pricingHTML}
+            <div class="card-price">
+              From ${fromPrice}
+              <small>${priceUnit}</small>
+            </div>
+            <button class="btn-book" onclick="event.stopPropagation(); window.location.href='transport-booking.html?id=${doc.id}'">
+              <i class="fas fa-calendar-check"></i> Book Now
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error("Error loading transports:", error);
+    loading.style.display = 'none';
+    grid.innerHTML = `
+      <div class="empty">
+        <i class="fas fa-exclamation-circle" style="font-size:60px;color:#dc3545;margin-bottom:20px;"></i>
+        <p>Failed to load transport services.</p>
+        <p>Please try again later.</p>
+      </div>
+    `;
+  }
+}
+
+loadTransports();
+
+// Update cart badge
+if (window.cart) {
+  const badge = document.getElementById('cartBadge');
+  const count = window.cart.getItemCount();
+  if (count > 0) {
+    badge.textContent = count;
+    badge.classList.add('show');
+  }
+}
+</script>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

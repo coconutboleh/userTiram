@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Bookings | Tiram Travel</title>
+
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6f9;
+}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  background:var(--bg);
+}
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.back{
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+}
+.user-greeting{
+  color:#fff;
+  font-size:14px;
+  font-weight:500;
+}
+.profile-icon{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--secondary);
+  color:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+}
+.container{
+  padding:16px;
+}
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.title{
+  font-weight:700;
+  margin-bottom:6px;
+}
+.small{
+  font-size:13px;
+  color:#6b7280;
+}
+.status{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+.pending{background:#fef3c7;color:#92400e}
+.approved{background:#dcfce7;color:#166534}
+.rejected{background:#fee2e2;color:#991b1b}
+.empty{
+  text-align:center;
+  color:#6b7280;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <a href="home.html" class="back">
+      <i class="fa fa-arrow-left"></i>
+    </a>
+    <h3>My Bookings</h3>
+  </div>
+  
+  <div class="profile-icon" id="profileIcon" onclick="window.location.href='profile.html'">
+    <span id="userInitial"></span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container" id="bookingList">
+  Loading bookings...
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from
+ "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {
+  getFirestore, collection, query, where, getDocs
+} from
+ "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged }
+ from
+ "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const list = document.getElementById("bookingList");
+
+onAuthStateChanged(auth, async user=>{
+  const profileIcon = document.getElementById('profileIcon');
+  const userInitial = document.getElementById('userInitial');
+  
+  if(!user){
+    list.innerHTML = "<div class='empty'>Please login first</div>";
+    if (userInitial) userInitial.textContent = '?';
+    return;
+  }
+  
+  // Set user initial
+  if (userInitial) {
+    const userName = user.displayName || user.email;
+    userInitial.textContent = userName.charAt(0).toUpperCase();
+  }
+
+  try {
+    // Load bookings from Firestore
+    const bookingsQuery = query(
+      collection(db, "bookings"),
+      where("userId", "==", user.uid)
+    );
+    
+    const querySnapshot = await getDocs(bookingsQuery);
+    
+    if(querySnapshot.empty){
+      list.innerHTML = "<div class='empty'>No bookings yet. Start exploring our packages!</div>";
+      return;
+    }
+
+    let html = "";
+
+    querySnapshot.forEach((doc) => {
+      const b = doc.data();
+      const bookingId = doc.id;
+      
+      const status = b.bookingStatus || b.status || "pending";
+      const statusClass = status === 'pending' || status === 'pending_approval' ? 'pending' : 
+                         status === 'confirmed' || status === 'approved' ? 'approved' : 'pending';
+      const statusText = status === 'pending' || status === 'pending_approval' ? 'MENUNGGU KELULUSAN' : 
+                        status === 'confirmed' || status === 'approved' ? 'DISAHKAN' : status.toUpperCase();
+      
+      // Check if this is a transport booking
+      const isTransport = b.bookingType === 'transport';
+      
+      let bookingDetails = '';
+      
+      if (isTransport) {
+        // Transport booking details
+        const isPerPerson = b.transportBookingType === 'per-person';
+        
+        if (isPerPerson) {
+          bookingDetails = `
+            <div class="title">${b.transportDestination || 'Transport Service'}</div>
+            <div class="small"><strong>Pickup:</strong> ${b.pickupLocation || '-'}</div>
+            <div class="small"><strong>Passengers:</strong></div>
+            ${b.dewasaCount > 0 ? `<div class="small">👨 Dewasa: ${b.dewasaCount}</div>` : ''}
+            ${b.kanakCount > 0 ? `<div class="small">👦 Kanak-kanak: ${b.kanakCount}</div>` : ''}
+            ${b.bayiCount > 0 ? `<div class="small">👶 Bayi: ${b.bayiCount}</div>` : ''}
+            <div class="small"><strong>Total Price:</strong> RM ${parseFloat(b.transportPrice || 0).toFixed(2)}</div>
+          `;
+        } else {
+          bookingDetails = `
+            <div class="title">${b.transportDestination || 'Transport Service'}</div>
+            <div class="small"><strong>Pickup:</strong> ${b.pickupLocation || '-'}</div>
+            <div class="small"><strong>Vehicle:</strong> ${b.vehicleType || '-'}</div>
+            <div class="small"><strong>Seats:</strong> ${b.seats || 0} passengers</div>
+            <div class="small"><strong>Total Price:</strong> RM ${parseFloat(b.transportPrice || 0).toFixed(2)}</div>
+          `;
+        }
+      } else {
+        // Package booking details
+        bookingDetails = `
+          <div class="title">${b.packageName || 'Package'}</div>
+          <div class="small"><strong>Rujukan:</strong> ${b.bookingReference || bookingId}</div>
+          <div class="small"><strong>Tarikh:</strong> ${b.dates || '-'}</div>
+          <div class="small"><strong>Penumpang:</strong> ${b.totalPersons || b.totalParticipants || 1} orang</div>
+          <div class="small"><strong>Total:</strong> RM ${parseFloat(b.totalPackageCost || 0).toLocaleString('ms-MY')}</div>
+        `;
+      }
+
+      html += `
+        <div class="card">
+          ${bookingDetails}
+
+          <div class="small">
+            <strong>Tarikh Daftar:</strong> ${b.bookingDate ? new Date(b.bookingDate).toLocaleDateString('ms-MY') : 
+                                             b.createdAt ? new Date(b.createdAt.toDate()).toLocaleDateString('ms-MY') : '-'}
+          </div>
+
+          <div style="margin-top:12px">
+            <span class="status ${statusClass}">
+              ${statusText}
+            </span>
+          </div>
+
+          ${b.receiptUrl ? `
+            <div style="margin-top:12px;">
+              <a href="${b.receiptUrl}" target="_blank" style="color:#0b1d3a;font-size:13px;">
+                <i class="fas fa-receipt"></i> View Receipt
+              </a>
+            </div>
+          ` : ''}
+
+          ${status === 'confirmed' || status === 'approved' ? `
+            <button onclick="downloadInvoice('${bookingId}', ${JSON.stringify(b).replace(/"/g, '&quot;')})" style="margin-top:12px;padding:8px 16px;background:#28a745;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">
+              <i class="fas fa-download"></i> Muat Turun Invois
+            </button>
+          ` : `
+            <div style="margin-top:12px;padding:8px;background:#fff3cd;color:#856404;border-radius:6px;font-size:12px;">
+              <i class="fas fa-clock"></i> Menunggu kelulusan daripada pihak kami
+            </div>
+          `}
+        </div>
+      `;
+    });
+
+    list.innerHTML = html;
+  } catch (error) {
+    console.error('Error loading bookings:', error);
+    list.innerHTML = "<div class='empty'>Error loading bookings. Please try again.</div>";
+  }
+});
+
+// Download invoice function
+window.downloadInvoice = function(bookingId, bookingData) {
+  if (!bookingData) {
+    alert('Booking not found');
+    return;
+  }
+  
+  const isTransport = bookingData.bookingType === 'transport';
+  const isPerPerson = bookingData.transportBookingType === 'per-person';
+  
+  // Create printable invoice
+  const invoiceWindow = window.open('', '_blank');
+  
+  let bookingDetailsHTML = '';
+  let priceDetailsHTML = '';
+  
+  if (isTransport) {
+    // Transport booking
+    bookingDetailsHTML = `
+      <h3>Butiran Transport</h3>
+      <div class="info-section">
+        <div class="info-row">
+          <span class="label">Service:</span>
+          <span class="value">${bookingData.transportDestination || 'Transport Service'}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Pickup Location:</span>
+          <span class="value">${bookingData.pickupLocation || '-'}</span>
+        </div>
+    `;
+    
+    if (isPerPerson) {
+      bookingDetailsHTML += `
+        <div class="info-row">
+          <span class="label">Booking Type:</span>
+          <span class="value">Per-Person Pricing</span>
+        </div>
+      </div>
+      
+      <h3>Passengers</h3>
+      <div class="info-section">
+        ${bookingData.dewasaCount > 0 ? `
+          <div class="info-row">
+            <span class="label">👨 Dewasa:</span>
+            <span class="value">${bookingData.dewasaCount} x RM${bookingData.dewasaPrice} = RM${(bookingData.dewasaCount * bookingData.dewasaPrice).toFixed(2)}</span>
+          </div>
+        ` : ''}
+        ${bookingData.kanakCount > 0 ? `
+          <div class="info-row">
+            <span class="label">👦 Kanak-kanak:</span>
+            <span class="value">${bookingData.kanakCount} x RM${bookingData.kanakPrice} = RM${(bookingData.kanakCount * bookingData.kanakPrice).toFixed(2)}</span>
+          </div>
+        ` : ''}
+        ${bookingData.bayiCount > 0 ? `
+          <div class="info-row">
+            <span class="label">👶 Bayi:</span>
+            <span class="value">${bookingData.bayiCount} x RM${bookingData.bayiPrice} = RM${(bookingData.bayiCount * bookingData.bayiPrice).toFixed(2)}</span>
+          </div>
+        ` : ''}
+      </div>
+      `;
+      
+      priceDetailsHTML = `
+        <div class="total-section">
+          <div class="info-row" style="border-top: 2px solid #0b1d3a; padding-top: 10px;">
+            <span class="label" style="font-size: 18px;">Total Amount:</span>
+            <span class="value" style="font-size: 18px; color: #28a745;">RM ${parseFloat(bookingData.transportPrice || 0).toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    } else {
+      bookingDetailsHTML += `
+        <div class="info-row">
+          <span class="label">Vehicle Type:</span>
+          <span class="value">${bookingData.vehicleType || '-'}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Seats:</span>
+          <span class="value">${bookingData.seats || 0} passengers</span>
+        </div>
+      </div>
+      `;
+      
+      priceDetailsHTML = `
+        <div class="total-section">
+          <div class="info-row" style="border-top: 2px solid #0b1d3a; padding-top: 10px;">
+            <span class="label" style="font-size: 18px;">Total Amount:</span>
+            <span class="value" style="font-size: 18px; color: #28a745;">RM ${parseFloat(bookingData.transportPrice || 0).toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    // Package booking
+    bookingDetailsHTML = `
+      <h3>Butiran Booking</h3>
+      <div class="info-section">
+        <div class="info-row">
+          <span class="label">Pakej:</span>
+          <span class="value">${bookingData.packageName}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tarikh Perjalanan:</span>
+          <span class="value">${bookingData.dates}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tempoh:</span>
+          <span class="value">${bookingData.days}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Jumlah Penumpang:</span>
+          <span class="value">${bookingData.totalPersons || bookingData.totalParticipants} orang</span>
+        </div>
+      </div>
+    `;
+    
+    priceDetailsHTML = `
+      <div class="total-section">
+        <div class="info-row">
+          <span class="label">Harga Pakej (seorang):</span>
+          <span class="value">RM ${parseFloat(bookingData.pricePerPerson || 0).toLocaleString('ms-MY')}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Jumlah Kos Pakej:</span>
+          <span class="value">RM ${parseFloat(bookingData.totalPackageCost || 0).toLocaleString('ms-MY')}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Deposit Dibayar:</span>
+          <span class="value" style="color: #28a745;">RM ${parseInt(bookingData.depositAmount || 0).toLocaleString('ms-MY')}</span>
+        </div>
+        <div class="info-row" style="border-top: 2px solid #0b1d3a; padding-top: 10px; margin-top: 10px;">
+          <span class="label" style="font-size: 18px;">Baki Perlu Dibayar:</span>
+          <span class="value" style="font-size: 18px; color: #dc3545;">RM ${(parseFloat(bookingData.totalPackageCost || 0) - parseInt(bookingData.depositAmount || 0)).toLocaleString('ms-MY')}</span>
+        </div>
+      </div>
+    `;
+  }
+  
+  invoiceWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Invois - ${bookingData.bookingReference || bookingId}</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; border-bottom: 3px solid #0b1d3a; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { color: #0b1d3a; margin: 0; }
+        .info-section { margin: 20px 0; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .label { font-weight: bold; color: #666; }
+        .value { color: #0b1d3a; }
+        .total-section { background: #f9f9f9; padding: 15px; margin-top: 20px; border-radius: 8px; }
+        .footer { margin-top: 30px; text-align: center; color: #666; font-size: 12px; }
+        @media print { button { display: none; } }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <h1>TIRAM TRAVEL SDN BHD</h1>
+        <p>Perkhidmatan Umrah & Pelancongan</p>
+      </div>
+      
+      <h2>INVOIS</h2>
+      
+      <div class="info-section">
+        <div class="info-row">
+          <span class="label">Rujukan Booking:</span>
+          <span class="value">${bookingData.bookingReference || bookingId}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tarikh Invois:</span>
+          <span class="value">${new Date().toLocaleDateString('ms-MY')}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Nama Pelanggan:</span>
+          <span class="value">${bookingData.leaderName || bookingData.userName || '-'}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Email:</span>
+          <span class="value">${bookingData.userEmail}</span>
+        </div>
+      </div>
+      
+      ${bookingDetailsHTML}
+      
+      ${priceDetailsHTML}
+      
+      <div class="footer">
+        <p>Terima kasih kerana memilih Tiram Travel!</p>
+        <p>Ini adalah invois yang dijana komputer. Tiada tandatangan diperlukan.</p>
+        <p style="margin-top:20px;">📞 03-1234 5678 | 📧 info@tiramtravel.com</p>
+      </div>
+      
+      <div style="text-align: center; margin-top: 20px;">
+        <button onclick="window.print()" style="padding: 12px 24px; background: #0b1d3a; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
+          Cetak Invois
+        </button>
+      </div>
+    </body>
+    </html>
+  `);
+  invoiceWindow.document.close();
+};
+</script>
+
+</body>
+</html>

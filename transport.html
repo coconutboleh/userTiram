@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Booking | Tiram Travel</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --primary: #0b1d3a;
+  --secondary: #c9a24d;
+  --bg: #f4f6f9;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+}
+.header {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.cart-icon{
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  padding:6px;
+  border-radius:50%;
+  transition:all 0.3s;
+  text-decoration:none;
+  position:relative;
+}
+.cart-icon:hover{
+  background:rgba(255,255,255,0.1);
+}
+.cart-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  background:#dc3545;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  min-width:16px;
+  height:16px;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:0 3px;
+}
+.back {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+.container {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.destination-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.destination-title {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.destination-info {
+  color: #666;
+  margin-bottom: 20px;
+}
+label {
+  font-weight: 600;
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--primary);
+}
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  font-size: 16px;
+  background: white;
+  transition: border-color 0.3s;
+}
+select:focus {
+  outline: none;
+  border-color: var(--secondary);
+}
+.vehicles {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.vehicle {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.vehicle:hover {
+  border-color: var(--secondary);
+  transform: translateY(-2px);
+}
+.vehicle.active {
+  border-color: var(--secondary);
+  background: #fff7e6;
+  box-shadow: 0 4px 12px rgba(201, 162, 77, 0.2);
+}
+.vehicle-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.price {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 20px;
+  color: var(--secondary);
+  text-align: center;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+.btn {
+  margin-top: 24px;
+  width: 100%;
+  padding: 16px;
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn:hover:not(:disabled) {
+  background: #b89440;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(201, 162, 77, 0.3);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+.error {
+  background: #fee;
+  color: #d00;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+  display: none;
+}
+.error.show {
+  display: block;
+}
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--secondary);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <a href="transport.html" class="back">
+      <i class="fa fa-arrow-left"></i>
+    </a>
+    <h3>Transport Reservation</h3>
+  </div>
+  <a href="cart.html" class="cart-icon" id="cartIcon">
+    <i class="fa fa-shopping-cart"></i>
+    <div class="cart-badge" id="cartBadge"></div>
+  </a>
+</div>
+
+<div class="container">
+
+  <!-- Loading State -->
+  <div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading transport details...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error" id="error">
+    <i class="fas fa-exclamation-circle"></i>
+    <span id="errorText">Failed to load transport details</span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="card" id="content" style="display: none;">
+    <img class="destination-image" id="banner" src="" alt="Destination">
+
+    <h2 id="destination">Loading...</h2>
+    <div class="destination-info" id="description"></div>
+
+    <!-- PICKUP -->
+    <label for="pickupSelect">Pickup District (Johor)</label>
+    <select id="pickupSelect">
+      <option value="">Select pickup location</option>
+    </select>
+
+    <!-- VEHICLE -->
+    <label>Choose Vehicle</label>
+    <div class="vehicles">
+      <div class="vehicle" data-name="Van" data-premium="0">
+        <div class="vehicle-icon">🚐</div>
+        <div>Van</div>
+        <small>16 seats</small>
+      </div>
+      <div class="vehicle" data-name="Bus" data-premium="0">
+        <div class="vehicle-icon">🚌</div>
+        <div>Bus</div>
+        <small>44 seats</small>
+      </div>
+      <div class="vehicle" data-name="MPV Staria" data-premium="10">
+        <div class="vehicle-icon">🚙</div>
+        <div>MPV Staria</div>
+        <small>10 seats</small>
+      </div>
+    </div>
+
+    <div class="price" id="price">Price: RM 0</div>
+
+    <button class="btn" id="reserveBtn" onclick="goReserve()" disabled>Reserve Transport</button>
+  </div>
+
+</div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+  // Import Firebase modules
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { 
+    getFirestore, 
+    doc, 
+    getDoc,
+    collection,
+    query,
+    where,
+    getDocs 
+  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  // Your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+    authDomain: "tiram-travel.firebaseapp.com",
+    projectId: "tiram-travel",
+    storageBucket: "tiram-travel.firebasestorage.app",
+    messagingSenderId: "8394573578",
+    appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Get DOM elements
+  const loading = document.getElementById('loading');
+  const error = document.getElementById('error');
+  const content = document.getElementById('content');
+  const banner = document.getElementById('banner');
+  const destination = document.getElementById('destination');
+  const description = document.getElementById('description');
+  const pickupSelect = document.getElementById('pickupSelect');
+  const price = document.getElementById('price');
+  const reserveBtn = document.getElementById('reserveBtn');
+
+  // State variables
+  let selectedVehicle = "";
+  let basePrice = 0;
+  let vehiclePremium = 0;
+  let transportData = null;
+
+  // Get ID from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get("id");
+
+  if (!id) {
+    // No ID provided, redirect to transport-booking page with a default transport
+    // Or show error and redirect back
+    console.log("No transport ID provided, redirecting to home...");
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 2000);
+    showError("Please select a transport service from the available options.");
+  } else {
+    // Load transport data
+    loadTransportData();
+  }
+
+  async function loadTransportData() {
+    try {
+      console.log("Loading transport data for ID:", id);
+      
+      // Try to get from transport_services collection first
+      const transportRef = doc(db, "transport_services", id);
+      const transportSnap = await getDoc(transportRef);
+      
+      if (transportSnap.exists()) {
+        transportData = transportSnap.data();
+        console.log("Found in transport_services:", transportData);
+        displayTransportData();
+      } else {
+        // Try to find in transports collection
+        console.log("Not found in transport_services, trying transports collection...");
+        const transportsRef = collection(db, "transports");
+        const q = query(transportsRef, where("id", "==", id));
+        const querySnapshot = await getDocs(q);
+        
+        if (!querySnapshot.empty) {
+          transportData = querySnapshot.docs[0].data();
+          console.log("Found in transports:", transportData);
+          displayTransportData();
+        } else {
+          // Try any collection that might have the data
+          console.log("Trying to find any document with this ID...");
+          const collections = ["services", "packages", "products"];
+          
+          for (const collectionName of collections) {
+            const altRef = doc(db, collectionName, id);
+            const altSnap = await getDoc(altRef);
+            
+            if (altSnap.exists()) {
+              transportData = altSnap.data();
+              console.log(`Found in ${collectionName}:`, transportData);
+              displayTransportData();
+              return;
+            }
+          }
+          
+          // If still not found, show error
+          console.log("No data found in Firebase");
+          showError("Transport service not found");
+        }
+      }
+    } catch (error) {
+      console.error("Error loading transport data:", error);
+      showError("Failed to load transport data. Please try again.");
+    }
+  }
+
+  function displayTransportData() {
+    if (!transportData) {
+      showError("No transport data available");
+      return;
+    }
+
+    // Update UI
+    destination.textContent = transportData.destination || "Transport Service";
+    description.textContent = transportData.description || "Comfortable and reliable transportation";
+    
+    if (transportData.imageUrl) {
+      banner.src = transportData.imageUrl;
+      banner.onerror = function() {
+        this.src = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80";
+      };
+    } else {
+      banner.src = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80";
+    }
+
+    // Populate pickup locations
+    if (transportData.pickupDistricts && transportData.pickupDistricts.length > 0) {
+      pickupSelect.innerHTML = '<option value="">Select pickup location</option>';
+      transportData.pickupDistricts.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.price || 0;
+        opt.textContent = `${p.name} (RM ${p.price || 0})`;
+        pickupSelect.appendChild(opt);
+      });
+    } else {
+      // No pickup locations available
+      pickupSelect.innerHTML = '<option value="">No pickup locations available</option>';
+      pickupSelect.disabled = true;
+    }
+
+    // Setup event listeners
+    setupEventListeners();
+
+    // Show content
+    loading.style.display = "none";
+    content.style.display = "block";
+  }
+
+  function setupEventListeners() {
+    // Pickup select change
+    pickupSelect.onchange = function() {
+      basePrice = Number(this.value) || 0;
+      updatePrice();
+      updateReserveButton();
+    };
+
+    // Vehicle selection
+    document.querySelectorAll(".vehicle").forEach(v => {
+      v.onclick = function() {
+        document.querySelectorAll(".vehicle").forEach(x => x.classList.remove("active"));
+        this.classList.add("active");
+        selectedVehicle = this.dataset.name;
+        vehiclePremium = Number(this.dataset.premium) || 0;
+        updatePrice();
+        updateReserveButton();
+      };
+    });
+  }
+
+  function updatePrice() {
+    const totalPrice = basePrice + vehiclePremium;
+    price.textContent = `Price: RM ${totalPrice}`;
+  }
+
+  function updateReserveButton() {
+    if (basePrice > 0 && selectedVehicle) {
+      reserveBtn.disabled = false;
+    } else {
+      reserveBtn.disabled = true;
+    }
+  }
+
+  function showError(message) {
+    errorText.textContent = message;
+    error.classList.add("show");
+    loading.style.display = "none";
+    content.style.display = "none";
+  }
+
+  // Make goReserve available globally
+  window.goReserve = function() {
+    if (!selectedVehicle || basePrice === 0) {
+      alert("Please select both pickup location and vehicle");
+      return;
+    }
+
+    const totalPrice = basePrice + vehiclePremium;
+    
+    // Save selection to localStorage for the next page
+    localStorage.setItem('transportSelection', JSON.stringify({
+      id: id,
+      destination: transportData.destination,
+      pickup: pickupSelect.options[pickupSelect.selectedIndex].text,
+      vehicle: selectedVehicle,
+      price: totalPrice,
+      basePrice: basePrice,
+      premium: vehiclePremium
+    }));
+
+    // Redirect to booking form
+    window.location.href = `transport-booking-form.html?id=${id}&vehicle=${encodeURIComponent(selectedVehicle)}&price=${totalPrice}`;
+  };
+</script>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

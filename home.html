@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Tiram Travel</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#d4af37;
+  --bg:#f5f7fb;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:var(--bg);
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-image:url('assets/background.png');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:blur(8px);
+  z-index:-1;
+}
+
+/* ================= HEADER ================= */
+.header{
+  background:#0e3678;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.header img{
+  height:60px;
+}
+.user-profile{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.cart-icon{
+  position:relative;
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  padding:8px;
+  border-radius:50%;
+  transition:all 0.3s;
+  text-decoration:none;
+}
+.cart-icon:hover{
+  background:rgba(255,255,255,0.1);
+}
+.cart-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  background:#dc3545;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  min-width:18px;
+  height:18px;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+}
+.user-greeting{
+  color:#fff;
+  font-size:14px;
+  font-weight:500;
+  display:none;
+}
+.user-greeting.show{
+  display:block;
+}
+.auth-buttons{
+  display:flex;
+  gap:8px;
+}
+.auth-btn{
+  padding:8px 16px;
+  border-radius:20px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  transition:all 0.3s;
+}
+.login-btn{
+  background:transparent;
+  color:#fff;
+  border:1px solid #fff;
+}
+.login-btn:hover{
+  background:rgba(255,255,255,0.1);
+}
+.signup-btn{
+  background:#d4af37;
+  color:#0b1d3a;
+  border:1px solid #d4af37;
+}
+.signup-btn:hover{
+  background:#c9a24d;
+}
+.profile-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#d4af37;
+  color:#0b1d3a;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  cursor:pointer;
+  position:relative;
+}
+.profile-icon.show{
+  display:flex;
+}
+.profile-dropdown{
+  position:absolute;
+  top:45px;
+  right:0;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  min-width:180px;
+  display:none;
+  z-index:1000;
+}
+.profile-dropdown.show{
+  display:block;
+}
+.profile-dropdown a{
+  display:block;
+  padding:12px 16px;
+  color:#333;
+  text-decoration:none;
+  font-size:14px;
+  transition:background 0.2s;
+}
+.profile-dropdown a:hover{
+  background:#f5f5f5;
+}
+.profile-dropdown a:first-child{
+  border-radius:10px 10px 0 0;
+}
+.profile-dropdown a:last-child{
+  border-radius:0 0 10px 10px;
+  color:#dc3545;
+}
+
+/* ================= CONTENT ================= */
+.content{
+  padding:28px;
+}
+
+
+/* ================= HERO ================= */
+.hero-about{
+  background:linear-gradient(135deg,#ffffff,#f8fafc);
+  border-radius:30px;
+  padding:56px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:44px;
+  align-items:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+  margin-bottom:60px;
+}
+
+.hero-text h2{
+  font-size:38px;
+  font-weight:700;
+  line-height:1.25;
+  margin-bottom:18px;
+}
+
+.hero-text h2 span{
+  display:inline-block;
+  background:linear-gradient(90deg,#2c1fa5,#3c63b0);
+  color:rgb(255, 255, 255);
+  padding:8px 18px;
+  border-radius:999px;
+  font-size:30px;
+}
+
+.hero-text p{
+  font-size:16px;
+  line-height:1.8;
+  color:#444;
+  margin-bottom:14px;
+  max-width:520px;
+}
+
+/* RIGHT IMAGES */
+.hero-images{
+  position:relative;
+  height:360px;
+}
+.hero-img{
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 20px 36px rgba(0,0,0,.18);
+  transition:all .35s ease;
+}
+.hero-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.hero-img.umrah{ top:0; right:0; z-index:3; }
+.hero-img.travel{ top:100px; right:160px; z-index:2; }
+.hero-img.transport{ top:210px; right:0; z-index:1; }
+
+.hero-img:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 26px 44px rgba(201,162,77,.45);
+}
+ 
+/* TRUST LOGOS */
+.hero-matta{
+  margin-top:26px;
+  display:flex;
+  justify-content:flex-end;
+  gap:18px;
+}
+.hero-matta img{
+  width:110px;
+}
+
+/* ================= CATEGORY ================= */
+.category{
+  background:#f7f7f8;
+  border-radius:20px;
+  padding:24px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  text-align:center;
+  margin-bottom:40px;
+  box-shadow:0 10px 22px rgba(0,0,0,.06);
+}
+
+.cat{
+  text-decoration:none;
+  color:inherit;
+  background:white;
+  border-radius:16px;
+  padding:18px 10px;
+  transition:all .3s ease;
+}
+.cat i{
+  font-size:28px;
+  color:var(--primary);
+}
+.cat span{
+  display:block;
+  font-size:14px;
+  margin-top:8px;
+  font-weight:500;
+}
+
+.cat:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 30px rgba(0,0,0,.12);
+}
+.cat:hover i,
+.cat:hover span{
+  color:var(--secondary);
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title{
+  margin-bottom:14px;
+}
+.section-title h3{
+  margin:0;
+  font-weight:600;
+}
+
+/* ================= NEWS ================= */
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+  margin-bottom:50px;
+}
+.news-card{
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+.news-card span{
+  font-size:12px;
+  color:var(--secondary);
+  font-weight:600;
+}
+.news-card h4{
+  margin:8px 0;
+}
+.news-card p{
+  font-size:14px;
+  margin:0;
+  color:#555;
+}
+
+/* ================= PACKAGE ================= */
+.package{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 22px rgba(0,0,0,.1);
+  cursor:pointer;
+  margin-bottom:18px;
+}
+.package img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+.pkg-info{
+  padding:16px;
+}
+.badge{
+  background:var(--secondary);
+  color:white;
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#eef1f6;
+  padding:40px 28px;
+  margin-top:60px;
+}
+.footer-card{
+  max-width:1200px;
+  margin:0 auto;
+  background:white;
+  border-radius:20px;
+  padding:28px 32px;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+.footer h4{
+  margin-top:0;
+  margin-bottom:18px;
+  font-size:20px;
+  font-weight:600;
+}
+.footer ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.footer li{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+  font-size:15px;
+}
+.footer li i{
+  color:var(--secondary);
+  margin-top:4px;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp-float{
+  position:fixed;
+  bottom:26px;
+  right:26px;
+  background:#25D366;
+  color:white;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+  text-decoration:none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .hero-about{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:40px;
+  }
+  .hero-matta{
+    justify-content:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="assets/tiram-header.png" alt="Tiram Travel">  
+  <div class="user-profile">
+    <a href="cart.html" class="cart-icon" title="Shopping Cart">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="cart-badge">0</span>
+    </a>
+    
+    <div class="user-greeting" id="userGreeting"></div>
+    
+    <div class="auth-buttons" id="authButtons">
+      <a href="login.html" class="auth-btn login-btn">
+        <i class="fa fa-sign-in-alt"></i> Login
+      </a>
+      <a href="signup.html" class="auth-btn signup-btn">
+        <i class="fa fa-user-plus"></i> Sign Up
+      </a>
+    </div>
+    
+    <div class="profile-icon" id="profileIcon">
+      <span id="userInitial"></span>
+      <div class="profile-dropdown" id="profileDropdown">
+        <a href="profile.html"><i class="fa fa-user"></i> Profile</a>
+        <a href="bookings.html"><i class="fa fa-list"></i> My Bookings</a>
+        <a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+        <a href="#" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+  </div></div>
+
+<div class="content">
+
+  <!-- HERO -->
+  <div class="hero-about">
+    <div class="hero-text">
+      <h2>Welcome ! <br><span>Tiram Travel SDN BHD</span></h2>
+      <p>
+        Tiram Travel Sdn Bhd specializes in Umrah and Hajj, worldwide ticketing
+        (domestic & international), inbound and outbound packages, and customised
+        travel solutions.
+      </p>
+      <p>
+        Based in Johor Bahru (JB), Malaysia, with 45 branches nationwide, we deliver
+        trusted, professional, and seamless travel experiences.
+      </p>
+    </div>
+
+    <div>
+      <div class="hero-images">
+        <div class="hero-img umrah"><img src="assets/umrah.png"></div>
+        <div class="hero-img travel"><img src="assets/travel.png"></div>
+        <div class="hero-img transport"><img src="assets/transport.png"></div>
+      </div>
+      <div class="hero-matta">
+        <img src="assets/matta.png">
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY -->
+  <div class="category">
+    <a class="cat" href="packages.html?category=umrah"><i class="fa fa-kaaba"></i><span>Umrah Package</span></a>
+    <a class="cat" href="packages.html?category=travel"><i class="fa fa-plane"></i><span>Travel Package</span></a>
+    <a class="cat" href="transports.html"><i class="fa fa-bus"></i><span>Transport</span></a>
+    <a class="cat" href="prayer.html"><i class="fa fa-clock"></i><span>Prayer</span></a>
+    <a class="cat" href="feedback.html"><i class="fa fa-comment"></i><span>Feedback</span></a>
+    <a class="cat" href="bookings.html"><i class="fa fa-ticket"></i><span>My Booking</span></a>
+  </div>
+
+  <!-- LATEST NEWS -->
+  <div class="section-title"><h3>Latest News & Updates</h3></div>
+  <div class="news-grid" id="latestNewsGrid"></div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-card">
+    <h4>Contact</h4>
+    <ul>
+      <li><i class="fa fa-location-dot"></i>No. 58 & 60, Susur 1, Jalan Tun Abdul Razak, 80000 Johor Bahru, Johor, Malaysia.</li>
+      <li><i class="fa fa-phone"></i>607-2244533</li>
+      <li><i class="fa fa-fax"></i>607-2236019</li>
+      <li><i class="fa fa-envelope"></i>tiram@tiram.com.my</li>
+    </ul>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/60123456789" class="whatsapp-float" target="_blank">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- LATEST NEWS -->
+<script type="module" src="js/latest-news.js"></script>
+
+<!-- AUTH CHECK SCRIPT -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+onAuthStateChanged(auth, async (user) => {
+  const userGreeting = document.getElementById('userGreeting');
+  const authButtons = document.getElementById('authButtons');
+  const profileIcon = document.getElementById('profileIcon');
+  const userInitial = document.getElementById('userInitial');
+  
+  if (user) {
+    // User is logged in
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      let userName = 'User';
+      
+      if (userDoc.exists() && userDoc.data().name) {
+        userName = userDoc.data().name;
+      } else if (user.displayName) {
+        userName = user.displayName;
+      } else {
+        // Use email username if no name is set
+        userName = user.email.split('@')[0];
+      }
+      
+      // Show greeting and profile icon
+      const firstName = userName.split(' ')[0];
+      userGreeting.textContent = `Hi, ${firstName}`;
+      userGreeting.classList.add('show');
+      authButtons.style.display = 'none';
+      profileIcon.classList.add('show');
+      userInitial.textContent = userName.charAt(0).toUpperCase();
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      const fallbackName = user.email.split('@')[0];
+      userGreeting.textContent = `Hi, ${fallbackName}`;
+      userGreeting.classList.add('show');
+      authButtons.style.display = 'none';
+      profileIcon.classList.add('show');
+      userInitial.textContent = fallbackName.charAt(0).toUpperCase();
+    }
+  } else {
+    // User is logged out
+    userGreeting.classList.remove('show');
+    authButtons.style.display = 'flex';
+    profileIcon.classList.remove('show');
+    
+    // Clear cart when logged out
+    if(window.cart){
+      localStorage.removeItem('tiramCart');
+      window.cart.cart = { package: null, transports: [] };
+      window.cart.updateCartCount();
+    }
+  }
+});
+
+// Toggle profile dropdown
+document.addEventListener('click', function(e) {
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+  
+  if (e.target.closest('#profileIcon')) {
+    profileDropdown.classList.toggle('show');
+  } else {
+    profileDropdown.classList.remove('show');
+  }
+});
+
+window.logout = async function() {
+  if (confirm('Are you sure you want to logout?')) {
+    try {
+      await signOut(auth);
+      window.location.reload();
+    } catch (error) {
+      alert('Error logging out: ' + error.message);
+    }
+  }
+};
+</script>
+
+<script src="js/cart.js"></script>
+
+</body>
+</html>

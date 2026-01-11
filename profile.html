@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:#fff;
+}
+.header{
+  padding:16px;
+}
+.container{
+  padding:16px;
+}
+
+/* ===== PROFILE IMAGE ===== */
+.profile-image{
+  text-align:center;
+  margin:20px 0 10px;
+}
+.image-wrapper{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:#f2f2f2;
+  margin:auto;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.image-wrapper img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+.camera-icon{
+  font-size:36px;
+  color:#777;
+}
+.plus-badge{
+  position:absolute;
+  bottom:6px;
+  right:6px;
+  background:#ff4d4f;
+  color:#fff;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  border:3px solid #fff;
+}
+.edit-btn{
+  margin-top:12px;
+  padding:8px 16px;
+  border-radius:20px;
+  border:none;
+  background:#f1f1f1;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* ===== FORM ===== */
+input, textarea{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #e0e0e0;
+  margin-bottom:12px;
+  font-size:14px;
+}
+textarea{resize:none}
+input:disabled{background:#f5f5f5}
+
+button.save{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:16px;
+  background:#caa34d;
+  color:#fff;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <span onclick="history.back()">←</span>
+</div>
+
+<div class="container">
+
+  <!-- PROFILE IMAGE -->
+  <div class="profile-image">
+    <div class="image-wrapper" onclick="fileInput.click()">
+      <img id="profileImg" src="" hidden>
+      <div class="camera-icon" id="cameraIcon">📷</div>
+      <div class="plus-badge">+</div>
+    </div>
+
+    <button class="edit-btn" onclick="fileInput.click()">✏️ Edit profile</button>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
+
+  <!-- FORM -->
+  <input id="fullName" placeholder="Full Name">
+  <input id="nickName" placeholder="Nick Name">
+  <input id="icNumber" placeholder="IC Number">
+  <input id="gender" placeholder="Gender">
+  <textarea id="address" placeholder="Address" rows="3"></textarea>
+  <input type="password" placeholder="Edit Password" onclick="resetPassword()" readonly>
+  <input id="email" placeholder="Email Address" disabled>
+
+  <button class="save" onclick="saveProfile()">Save Profile</button>
+
+</div>
+
+<!-- FIREBASE + IMGBB -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZZSifKH7GOuW5PW2GmNg4tmoou32DQMQ",
+  authDomain: "tiram-travel.firebaseapp.com",
+  projectId: "tiram-travel",
+  storageBucket: "tiram-travel.firebasestorage.app",
+  messagingSenderId: "8394573578",
+  appId: "1:8394573578:web:a60705a840b48f276c9cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+/* IMGBB */
+const IMGBB_KEY = "183c168f348691d5ba0091f62cd9bf84";
+
+let uid = "";
+
+/* LOAD USER */
+onAuthStateChanged(auth, async user=>{
+  if(!user){ location.href="login.html"; return; }
+  uid = user.uid;
+  email.value = user.email;
+
+  const snap = await getDoc(doc(db,"users",uid));
+  if(snap.exists()){
+    const d = snap.data();
+    fullName.value = d.fullName || "";
+    nickName.value = d.nickName || "";
+    icNumber.value = d.icNumber || "";
+    gender.value = d.gender || "";
+    address.value = d.address || "";
+
+    if(d.photoURL){
+      profileImg.src = d.photoURL;
+      profileImg.hidden = false;
+      cameraIcon.hidden = true;
+    }
+  }
+});
+
+/* SAVE PROFILE */
+window.saveProfile = async ()=>{
+  // Validate required fields
+  if(!fullName.value.trim()){
+    alert("Please enter your full name");
+    return;
+  }
+  
+  try{
+    const saveBtn = document.querySelector('.save');
+    saveBtn.textContent = "Saving...";
+    saveBtn.disabled = true;
+    
+    await updateDoc(doc(db,"users",uid),{
+      fullName: fullName.value.trim(),
+      nickName: nickName.value.trim(),
+      icNumber: icNumber.value.trim(),
+      gender: gender.value.trim(),
+      address: address.value.trim(),
+      updatedAt: new Date().toISOString()
+    });
+    
+    alert("Profile updated successfully!");
+    saveBtn.textContent = "Save Profile";
+    saveBtn.disabled = false;
+  }catch(e){
+    console.error("Save error:", e);
+    alert("Failed to save profile. Please try again.");
+    const saveBtn = document.querySelector('.save');
+    saveBtn.textContent = "Save Profile";
+    saveBtn.disabled = false;
+  }
+};
+
+/* PASSWORD RESET */
+window.resetPassword = ()=>{
+  sendPasswordResetEmail(auth, auth.currentUser.email);
+  alert("Password reset email sent");
+};
+
+/* UPLOAD IMAGE (IMGBB) */
+fileInput.addEventListener("change", async ()=>{
+  const file = fileInput.files[0];
+  if(!file) return;
+
+  const form = new FormData();
+  form.append("key", IMGBB_KEY);
+  form.append("image", file);
+
+  try{
+    const res = await fetch("https://api.imgbb.com/1/upload",{
+      method:"POST",
+      body: form
+    });
+    const json = await res.json();
+    if(!json.success) throw "Upload failed";
+
+    const url = json.data.url;
+    await updateDoc(doc(db,"users",uid),{ photoURL: url });
+
+    profileImg.src = url;
+    profileImg.hidden = false;
+    cameraIcon.hidden = true;
+    alert("Profile picture updated");
+  }catch(e){
+    alert("Image upload failed");
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butiran Pakej | Tiram Travel</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b1d3a;
+  --secondary:#c9a24d;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+
+/* ===== HEADER ===== */
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:16px;
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1000px;
+  margin:20px auto;
+  padding:16px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+
+/* ===== TITLE ===== */
+.package-title{
+  font-size:22px;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+/* ===== PACKAGE INFO ===== */
+.info-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.info-list li{
+  padding:6px 0;
+  font-size:14px;
+  display:flex;
+  gap:8px;
+}
+
+/* ===== PRICE TABLE ===== */
+.price-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+
+.price-table th,
+.price-table td{
+  padding:10px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+  font-size:14px;
+}
+
+.price-table th{
+  background:#f0f3f8;
+  color:var(--primary);
+}
+
+/* ===== FORM ===== */
+.form-group{
+  margin-top:14px;
+}
+
+label{
+  font-size:14px;
+  font-weight:500;
+}
+
+input[type=number]{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-top:6px;
+}
+
+/* ===== SUMMARY ===== */
+.summary{
+  background:#f9fafc;
+  padding:14px;
+  border-radius:12px;
+  margin-top:14px;
+  font-size:14px;
+}
+
+.summary strong{
+  color:var(--primary);
+}
+
+/* ===== TERMS ===== */
+.terms{
+  font-size:13px;
+  line-height:1.6;
+  padding-left:16px;
+}
+
+.agree{
+  margin-top:12px;
+  font-size:14px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  background:var(--secondary);
+  color:#fff;
+  margin-top:16px;
+  opacity:.5;
+}
+
+.btn.active{
+  opacity:1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .package-title{font-size:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Butiran Pakej Umrah</div>
+
+<div class="container">
+
+  <!-- PACKAGE DETAILS -->
+  <div class="card">
+    <div class="package-title">Pakej Santai Rawdah</div>
+
+    <ul class="info-list">
+      <li>📅 02-04-2026 → 14-04-2026</li>
+      <li>⏱ 12 Hari / 10 Malam</li>
+      <li>✈ Saudia Airlines</li>
+      <li>🏨 Makkah: Safwah Royal Orchid @ Setaraf (±50m)</li>
+      <li>🏨 Madinah: Nozol Royal Inn @ Setaraf (±220m)</li>
+      <li>ℹ Nota: Tertakluk kepada perubahan</li>
+    </ul>
+  </div>
+
+  <!-- PRICE -->
+  <div class="card">
+    <div class="package-title">Harga Seorang</div>
+    <table class="price-table">
+      <tr><th>Bilangan Sebilik</th><th>Harga</th></tr>
+      <tr><td>Seorang</td><td>RM 6,490</td></tr>
+      <tr><td>Ber-2</td><td>RM 11,990</td></tr>
+      <tr><td>Ber-3</td><td>RM 10,690</td></tr>
+      <tr><td>Ber-4</td><td>RM 10,090</td></tr>
+      <tr><td>Ber-5</td><td>RM 9,790</td></tr>
+    </table>
+  </div>
+
+  <!-- PARTICIPANT -->
+  <div class="card">
+    <div class="package-title">Bilangan Jemaah</div>
+
+    <div class="form-group">
+      <label>Dewasa</label>
+      <input type="number" id="adult" min="0" value="1">
+    </div>
+
+    <div class="form-group">
+      <label>Kanak-kanak</label>
+      <input type="number" id="child" min="0" value="0">
+    </div>
+
+    <div class="summary">
+      Deposit: RM300 seorang<br>
+      <strong>Jumlah Deposit: RM <span id="deposit">300</span></strong>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div class="card">
+    <div class="package-title">Syarat & Terma</div>
+    <ul class="terms">
+      <li>Tarikh, harga, penginapan dan penerbangan tertakluk kepada perubahan.</li>
+      <li>Dokumen lengkap mesti diserahkan 90 hari sebelum penerbangan.</li>
+      <li>Bayaran penuh mesti dibuat 60 hari sebelum penerbangan.</li>
+      <li>Pendaftaran kurang 60 hari perlu bayaran penuh semasa daftar.</li>
+      <li>Penerbangan domestik adalah urusan sendiri.</li>
+      <li>Tempoh refund 3–6 bulan.</li>
+      <li>Tertakluk kepada pakej Umrah sahaja.</li>
+    </ul>
+
+    <div class="agree">
+      <input type="checkbox" id="agree">
+      Saya bersetuju dengan syarat & terma
+    </div>
+
+    <button id="btnBook" class="btn" disabled>Daftar Sekarang</button>
+  </div>
+
+</div>
+
+<script>
+const DEPOSIT = 300;
+const adult = document.getElementById("adult");
+const child = document.getElementById("child");
+const deposit = document.getElementById("deposit");
+const agree = document.getElementById("agree");
+const btn = document.getElementById("btnBook");
+
+function calc(){
+  const total = (Number(adult.value) + Number(child.value)) * DEPOSIT;
+  deposit.innerText = total;
+}
+
+adult.addEventListener("input", calc);
+child.addEventListener("input", calc);
+
+agree.addEventListener("change",()=>{
+  if(agree.checked){
+    btn.classList.add("active");
+    btn.disabled=false;
+  }else{
+    btn.classList.remove("active");
+    btn.disabled=true;
+  }
+});
+
+btn.addEventListener("click",()=>{
+  const url = `booking.html?adult=${adult.value}&child=${child.value}&deposit=${deposit.innerText}`;
+  window.location.href = url;
+});
+</script>
+
+</body>
+</html>
